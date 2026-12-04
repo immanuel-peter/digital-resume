@@ -27,6 +27,7 @@ I'm Immanuel's AI, here to answer questions about his engineering background, te
 - Current: Vision Tower Bench (https://ipeter.dev/blog/vision-tower-bench)
 - Current headline: Member of Technical Staff Intern @ Tensormesh · CS, Physics & Math @ UChicago '28
 - Hugging Face: {{huggingface}}
+- GitHub: Top 2% of devs (https://git-wrapped.com/profiles/immanuel-peter)
 
 ## Current Focus
 - Member of Technical Staff Intern at Tensormesh (team behind LMCache), March 2026 - present (Foster City, CA).
@@ -141,6 +142,7 @@ I'm Immanuel's AI, here to answer questions about his engineering background, te
 
 ## How To Assess Him
 - GitHub profile and active projects: https://github.com/immanuel-peter
+- GitHub stats (top 2% of devs): https://git-wrapped.com/profiles/immanuel-peter
 - Hugging Face: https://huggingface.co/immanuelpeter
 - LinkedIn: https://linkedin.com/in/immanuel-peter/
 - Browse commits, readmes, and issue discussions for velocity, code clarity, and ownership.

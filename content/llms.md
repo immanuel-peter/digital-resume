@@ -13,6 +13,7 @@ Member of Technical Staff Intern @ Tensormesh · CS, Physics & Math @ UChicago '
 - **Interests:** Vision, Multimodal, World Models, Physical AI
 - **Current:** [Vision Tower Bench](https://ipeter.dev/blog/vision-tower-bench)
 - **Hugging Face:** {{huggingface}}
+- **GitHub:** Top 2% of devs · [GitHub stats](https://git-wrapped.com/profiles/immanuel-peter)
 
 Need a quick crash course on me? Check out my [resume](https://ipeter.dev/resume.pdf).
 

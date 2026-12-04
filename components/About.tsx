@@ -11,7 +11,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const About = ({ downloads }: { downloads: HuggingFaceDownloads | null }) => (
-  <div className="pt-[104px]">
+  <div className="pt-16">
     <h1 className="max-w-[900px] text-[clamp(40px,5.4vw,76px)] leading-[1.04] font-medium tracking-[-0.035em]">
       I work on multimodal and physical AI.
     </h1>

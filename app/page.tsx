@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import About from "@/components/About";
 import Education from "@/components/Education";
 import Experience from "@/components/Experience";
+import GitHubBanner from "@/components/GitHubBanner";
 import HomeChrome from "@/components/HomeChrome";
 import ImmanuelAI from "@/components/ImmanuelAI";
 import OpenSource from "@/components/OpenSource";
@@ -29,6 +30,7 @@ export default async function App() {
         <HomeChrome />
         <div className="mx-auto max-w-[1000px] px-[clamp(20px,5vw,48px)]">
           <SiteHeader />
+          <GitHubBanner />
           <About downloads={downloads} />
           <Projects />
           <Experience />
