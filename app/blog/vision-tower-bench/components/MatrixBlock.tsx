@@ -25,7 +25,9 @@ export default function MatrixBlock({
 
   return (
     <div
-      className={`grid grid-cols-1 items-start gap-5 min-[900px]:grid-cols-[minmax(0,1fr)_300px] min-[900px]:gap-11 ${className}`}
+      className={`grid grid-cols-1 items-start gap-5 ${
+        matrix.wide ? "" : "min-[900px]:grid-cols-[minmax(0,1fr)_300px] min-[900px]:gap-11"
+      } ${className}`}
     >
       <div className="overflow-x-auto border border-vtb-linesoft bg-white p-[18px]">
         <table className="w-full min-w-[640px] table-fixed border-collapse text-[0.8rem]">
@@ -62,7 +64,11 @@ export default function MatrixBlock({
           <tbody>
             {matrix.rows.map((row) => (
               <tr key={row.name}>
-                <td className="font-display py-[3px] pr-2.5 text-[0.85rem] font-semibold whitespace-nowrap">
+                <td
+                  className={`font-display py-[3px] pr-2.5 text-[0.85rem] font-semibold ${
+                    matrix.wide ? "leading-[1.25]" : "whitespace-nowrap"
+                  }`}
+                >
                   {row.name}
                 </td>
                 {row.cells.map((cell, i) => (
@@ -79,7 +85,7 @@ export default function MatrixBlock({
           </tbody>
         </table>
       </div>
-      <div className="flex flex-col gap-[11px]">
+      <div className={`flex flex-col gap-[11px] ${matrix.wide ? "max-w-[640px]" : ""}`}>
         <span className="font-display font-vtbmono text-[0.68rem] tracking-[0.12em] text-vtb-mute uppercase">
           {matrix.label}
         </span>
