@@ -19,11 +19,28 @@ function getOpenAI(): OpenAI {
   return openai;
 }
 
+function getReasoningText(response: OpenAI.Responses.Response): string {
+  let text = "";
+  for (const part of response.output) {
+    if (part.type === "reasoning") {
+      for (const summary of part.summary) {
+        if (summary.text) {
+          text += summary.text;
+          text += "\n";
+        }
+      }
+    }
+  }
+  return text;
+}
+
 export async function POST(req: Request) {
   try {
     const { messages, previous_response_id } = await req.json();
 
-    const input = (Array.isArray(messages) ? messages : [])
+    const input: OpenAI.Responses.ResponseInput = (
+      Array.isArray(messages) ? messages : []
+    )
       .filter((m) => m && m.role === "user")
       .map((m) => ({
         role: "user" as const,
@@ -35,10 +52,13 @@ export async function POST(req: Request) {
         ],
       }));
 
-    const createPayload = {
+    const createPayload: OpenAI.Responses.ResponseCreateParamsNonStreaming = {
       model: "gpt-6-luna",
       store: true,
-      include: ["reasoning.encrypted_content", "web_search_call.action.sources"],
+      include: [
+        "reasoning.encrypted_content",
+        "web_search_call.action.sources" as OpenAI.Responses.ResponseIncludable,
+      ],
       reasoning: { effort: "low", summary: "auto" },
       instructions: biography.replace("{{huggingface}}", await getHuggingFaceSummary()),
       tool_choice: "auto",
@@ -48,36 +68,13 @@ export async function POST(req: Request) {
         },
       ],
       input,
+      ...(typeof previous_response_id === "string" && previous_response_id
+        ? { previous_response_id }
+        : {}),
     };
 
-    if (previous_response_id) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (createPayload as any).previous_response_id = previous_response_id;
-    }
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const response = await getOpenAI().responses.create(createPayload as any);
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const getReasoningText = async (response: any) => {
-      const output = response.output as Array<{ type: string; summary?: Array<{ text?: string }> }>;
-      let text = "";
-      for (const part of output) {
-        if (part.type === "reasoning") {
-          if (part.summary) {
-            for (const summary of part.summary) {
-              if (summary.text) {
-                text += summary.text;
-                text += "\n";
-              }
-            }
-          }
-        }
-      }
-      return text;
-    };
-
-    const reasoning_text = await getReasoningText(response);
+    const response = await getOpenAI().responses.create(createPayload);
+    const reasoning_text = getReasoningText(response);
 
     return NextResponse.json({
       output_text: response.output_text,
