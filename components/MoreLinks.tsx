@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { IconLink, PROFILE_LINKS } from "./SiteLinks";
 
-/** Mobile-only ⋯ button that drops a vertical pill of profile icons. */
 export default function MoreLinks() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
