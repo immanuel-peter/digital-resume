@@ -72,26 +72,8 @@ const ImmanuelAI = () => {
   }, []);
 
   const appendErrorMessage = useCallback(() => {
-    const errorContent = "Sorry, I couldn't respond.";
-
-    setMessages((currentMessages) => {
-      const lastMessage = currentMessages[currentMessages.length - 1];
-
-      if (
-        lastMessage?.role === "assistant" &&
-        lastMessage.content === errorContent
-      ) {
-        return currentMessages;
-      }
-
-      const updatedMessages = [
-        ...currentMessages,
-        { role: "assistant" as const, content: errorContent },
-      ];
-      messagesRef.current = updatedMessages;
-      return updatedMessages;
-    });
-  }, []);
+    appendAssistantMessage("Sorry, I couldn't respond.");
+  }, [appendAssistantMessage]);
 
   const sendMessage = useCallback(async (input: string) => {
     const content = input.trim();
@@ -191,7 +173,6 @@ const ImmanuelAI = () => {
 
   return (
     <>
-      {/* Chat Widget */}
       <div
         className={`fixed bottom-24 right-6 z-50 w-80 sm:w-96 h-[480px] rounded-2xl shadow-2xl flex flex-col bg-white border border-gray-200 transition-all duration-300 ${
           isOpen
@@ -199,7 +180,6 @@ const ImmanuelAI = () => {
             : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
           <span className="text-sm font-semibold text-gray-900">
             ImmanuelAI
@@ -213,7 +193,6 @@ const ImmanuelAI = () => {
           </button>
         </div>
 
-        {/* Messages */}
         <div className="flex-1 overflow-y-auto p-3 space-y-2">
           {messages.map((msg, index) => (
             <div
@@ -265,7 +244,6 @@ const ImmanuelAI = () => {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Input */}
         <div className="flex items-end gap-2 px-3 py-3 border-t border-gray-200">
           <textarea
             className="flex-grow p-2 text-sm border border-gray-200 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-400 resize-none"
