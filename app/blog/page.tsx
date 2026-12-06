@@ -1,27 +1,14 @@
-import Link from 'next/link';
-import React from 'react';
-import Section from '@/components/Section';
-import SiteFooter from '@/components/SiteFooter';
-import SiteHeader from '@/components/SiteHeader';
-import { instrumentSans } from '../fonts';
+import Link from "next/link";
+import React from "react";
+import Section from "@/components/Section";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { BLOG_POSTS, formatBlogDate } from "@/lib/blog";
+import { instrumentSans } from "../fonts";
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-const posts = [
-  {
-    slug: 'vision-tower-bench',
-    title: 'Vision Tower Bench',
-    description: 'Choosing a vision tower for a text-only LLM',
-    date: '2026-09',
-  },
-];
-
-const formatDate = (date: string) => {
-  const [year, month] = date.split('-');
-  return `${MONTHS[Number(month) - 1]} ${year}`;
-};
-
-const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const sortedPosts = [...BLOG_POSTS].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 const years = [...new Set(sortedPosts.map((post) => post.date.slice(0, 4)))];
 
 export default function BlogPage() {
@@ -49,7 +36,7 @@ export default function BlogPage() {
                     </span>
                   </h3>
                   <p className="mt-2 text-[16.5px] leading-[1.55] text-[#5c5c58]">{post.description}</p>
-                  <p className="mt-3 text-[13.5px] tabular-nums text-[#8c8c88]">{formatDate(post.date)}</p>
+                  <p className="mt-3 text-[13.5px] tabular-nums text-[#8c8c88]">{formatBlogDate(post.date)}</p>
                 </Link>
               ))}
           </Section>

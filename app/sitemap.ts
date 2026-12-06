@@ -1,9 +1,7 @@
 import type { MetadataRoute } from "next";
+import { getSitemapPaths } from "@/lib/blog";
+import { SITE_ORIGIN } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    "/",
-    "/blog",
-    "/blog/vision-tower-bench",
-  ].map((path) => ({ url: `https://www.ipeter.dev${path}` }));
+  return getSitemapPaths().map((path) => ({ url: `${SITE_ORIGIN}${path}` }));
 }

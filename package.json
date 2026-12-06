@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test": "node --test \"lib/__tests__/*.test.mjs\""
   },
   "dependencies": {
     "@hostess/nextjs": "^0.2.0",
