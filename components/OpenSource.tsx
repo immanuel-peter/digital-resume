@@ -1,3 +1,4 @@
+import { HOME_SECTION_ID } from "@/lib/sections";
 import Section from "./Section";
 
 type Contribution = {
@@ -58,7 +59,7 @@ const contributions: Contribution[] = [
 ];
 
 const OpenSource = () => (
-  <Section id="oss" label="Open source">
+  <Section id={HOME_SECTION_ID.oss} label="Open source">
     <div className="border-b border-[#e8e8e5]">
       {contributions.map(({ project, repository, changes }) => (
         <div key={repository} className="border-t border-[#e8e8e5] pt-[18px] pb-3">

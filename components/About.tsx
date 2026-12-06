@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { formatNumber, type HuggingFaceDownloads } from "@/lib/huggingface";
+import { FEATURED_PROJECT_IDS } from "@/lib/sections";
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -20,7 +21,7 @@ const About = ({ downloads }: { downloads: HuggingFaceDownloads | null }) => (
       <Fact label="Study">CS, Physics, &amp; Math at UChicago</Fact>
       <Fact label="Interests">Vision, Multimodal, World Models, Physical AI</Fact>
       <Fact label="Current">
-        <a href="#vtb" className="mn-link">
+        <a href={`#${FEATURED_PROJECT_IDS.vtb}`} className="mn-link">
           Vision Tower Bench
         </a>
       </Fact>

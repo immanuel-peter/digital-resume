@@ -15,7 +15,7 @@ import ProgressBar from "./components/ProgressBar";
 import { ResultSection, ResultsHeading } from "./components/ResultSection";
 import Choose from "./components/Choose";
 import Toc, { tocSections } from "./components/Toc";
-import { useVtbChrome } from "./components/useVtbChrome";
+import { useScrollSpy } from "@/lib/useScrollSpy";
 import { Why, Axes } from "./components/WhyAxes";
 import { VTB_DEFAULT_VERSION, VTB_VERSIONS, getVTBVersion } from "./versions";
 
@@ -30,7 +30,12 @@ export default function VisionTowerBenchClient({
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const sections = useMemo(() => tocSections(version), [version]);
   const tocIds = useMemo(() => sections.map((s) => s.id), [sections]);
-  const { barRef, activeId } = useVtbChrome(tocIds, versionId);
+  const { barRef, activeId } = useScrollSpy({
+    sectionIds: tocIds,
+    topOffset: 140,
+    bottomTolerance: 2,
+    resetKey: versionId,
+  });
 
   const onVersionChange = (id: string) => {
     const next = getVTBVersion(id);
