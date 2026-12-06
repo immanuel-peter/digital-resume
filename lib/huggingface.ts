@@ -66,9 +66,12 @@ export async function getHuggingFaceDownloadsAllTime(): Promise<HuggingFaceDownl
 
 export const formatNumber = (value: number) => new Intl.NumberFormat("en-US").format(value);
 
-export async function getHuggingFaceSummary() {
-  const downloads = await getHuggingFaceDownloadsAllTime();
+export function formatHuggingFaceSummary(downloads: HuggingFaceDownloads | null): string {
   if (!downloads) return "[downloads across datasets and models](https://huggingface.co/immanuelpeter)";
 
   return `[${formatNumber(downloads.total)} downloads](https://huggingface.co/immanuelpeter) · ${formatNumber(downloads.datasets)} on datasets, ${formatNumber(downloads.models)} on models`;
+}
+
+export async function getHuggingFaceSummary() {
+  return formatHuggingFaceSummary(await getHuggingFaceDownloadsAllTime());
 }
