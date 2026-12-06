@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { formatNumber, type HuggingFaceDownloads } from "@/lib/huggingface";
+import { HUGGINGFACE_PROFILE_URL } from "@/lib/links";
+import { PORTFOLIO } from "@/lib/portfolio";
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -13,21 +15,21 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 const About = ({ downloads }: { downloads: HuggingFaceDownloads | null }) => (
   <div className="pt-16">
     <h1 className="max-w-[900px] text-[clamp(40px,5.4vw,76px)] leading-[1.04] font-medium tracking-[-0.035em]">
-      I work on multimodal and physical AI.
+      {PORTFOLIO.tagline}
     </h1>
     <dl className="mt-[72px] max-w-[820px] border-b border-[#e8e8e5]">
-      <Fact label="Work">MTS Intern at Tensormesh</Fact>
-      <Fact label="Study">CS, Physics, &amp; Math at UChicago</Fact>
-      <Fact label="Interests">Vision, Multimodal, World Models, Physical AI</Fact>
+      <Fact label="Work">{PORTFOLIO.facts.work}</Fact>
+      <Fact label="Study">{PORTFOLIO.facts.study}</Fact>
+      <Fact label="Interests">{PORTFOLIO.facts.interests}</Fact>
       <Fact label="Current">
-        <a href="#vtb" className="mn-link">
-          Vision Tower Bench
+        <a href={PORTFOLIO.facts.currentAnchor} className="mn-link">
+          {PORTFOLIO.facts.currentLabel}
         </a>
       </Fact>
       {downloads && (
         <Fact label="Hugging Face">
           <a
-            href="https://huggingface.co/immanuelpeter"
+            href={HUGGINGFACE_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mn-link"

@@ -8,21 +8,34 @@ import {
   BsTwitterX,
 } from "react-icons/bs";
 import { SiGithub, SiHuggingface } from "react-icons/si";
+import {
+  PRIMARY_LINKS_DATA,
+  PROFILE_LINKS_DATA,
+  type LinkId,
+  type PortfolioLink,
+} from "@/lib/links";
 
 export type SiteLink = { href: string; label: string; Icon: IconType };
 
-export const PRIMARY_LINKS: SiteLink[] = [
-  { href: "/resume.pdf", label: "Résumé", Icon: BsFileEarmarkText },
-  { href: "/blog", label: "Blog", Icon: BsJournalText },
-];
+const LINK_ICONS: Record<LinkId, IconType> = {
+  resume: BsFileEarmarkText,
+  blog: BsJournalText,
+  github: SiGithub,
+  huggingface: SiHuggingface,
+  x: BsTwitterX,
+  linkedin: BsLinkedin,
+  email: BsEnvelope,
+};
 
-export const PROFILE_LINKS: SiteLink[] = [
-  { href: "https://github.com/immanuel-peter", label: "GitHub", Icon: SiGithub },
-  { href: "https://huggingface.co/immanuelpeter", label: "Hugging Face", Icon: SiHuggingface },
-  { href: "https://x.com/moby763canary21", label: "X", Icon: BsTwitterX },
-  { href: "https://www.linkedin.com/in/immanuel-peter/", label: "LinkedIn", Icon: BsLinkedin },
-  { href: "mailto:hello@ipeter.dev", label: "Email", Icon: BsEnvelope },
-];
+const toSiteLink = ({ id, href, label }: PortfolioLink): SiteLink => ({
+  href,
+  label,
+  Icon: LINK_ICONS[id],
+});
+
+export const PRIMARY_LINKS: SiteLink[] = PRIMARY_LINKS_DATA.map(toSiteLink);
+
+export const PROFILE_LINKS: SiteLink[] = PROFILE_LINKS_DATA.map(toSiteLink);
 
 export function IconLink({
   link: { href, label, Icon },
