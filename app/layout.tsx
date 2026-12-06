@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import { Analytics, SpeedInsights } from "@hostess/nextjs";
 import ConditionalNav from "@/components/ConditionalNav";
+import { SITE_ORIGIN } from "@/lib/site";
 
 const roboto = Roboto({
   weight: ["400", "500", "700"],
@@ -11,7 +12,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.ipeter.dev"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Immanuel Peter",
   description: "Immanuel Peter's personal website",
   keywords: [
