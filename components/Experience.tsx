@@ -1,3 +1,4 @@
+import { HOME_SECTION_ID } from "@/lib/sections";
 import Section from "./Section";
 
 type ExperienceItem = {
@@ -44,7 +45,7 @@ const experiences: ExperienceItem[] = [
 ];
 
 const Experience = () => (
-  <Section id="experience" label="Experience">
+  <Section id={HOME_SECTION_ID.experience} label="Experience">
     {experiences.map((item) => (
       <article key={item.company} className="mb-[52px] last:mb-0">
         <div className="flex items-baseline justify-between gap-3">

@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { POSTPLAN_ASSETS } from "@/app/blog/vision-tower-bench/versions";
+import {
+  FEATURED_PROJECT_IDS,
+  HOME_SECTION_ID,
+  type FeaturedProjectId,
+} from "@/lib/sections";
 import Section from "./Section";
 import TechIcons, { type TechKey } from "./TechIcons";
 
 type ProjectLink = { label: string; href: string };
 
 type FeaturedProject = {
-  id: string;
+  id: FeaturedProjectId;
   title: string;
   year: string;
   description: string;
@@ -27,7 +32,7 @@ type CompactProject = {
 
 const featured: FeaturedProject[] = [
   {
-    id: "vtb",
+    id: FEATURED_PROJECT_IDS.vtb,
     title: "Vision Tower Bench",
     year: "2026",
     description: "A benchmark for evaluating vision head capabilities",
@@ -57,7 +62,7 @@ const featured: FeaturedProject[] = [
     tech: ["python", "pytorch", "huggingface", "uv"],
   },
   {
-    id: "automoe",
+    id: FEATURED_PROJECT_IDS.automoe,
     title: "AutoMoE",
     year: "2025",
     description: "A MoE self-driving model in PyTorch",
@@ -151,7 +156,7 @@ function ProjectFooter({ links, tech }: { links: ProjectLink[]; tech: TechKey[] 
 }
 
 const Projects = () => (
-  <Section id="work" label="Work">
+  <Section id={HOME_SECTION_ID.work} label="Work">
     {featured.map((project) => (
       <article key={project.id} id={project.id} className="mb-[76px]">
         <div className="flex gap-2">
