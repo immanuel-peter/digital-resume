@@ -22,10 +22,9 @@ export function ResultSection({
   result: VTBResult;
   onZoom: (image: LightboxImage) => void;
 }) {
-  const blocks: VTBResultBlock[] = [
+  const blocks: VTBResultBlock[] = result.blocks ?? [
     ...(result.figure ? [{ figure: result.figure }] : []),
     ...(result.matrix ? [{ matrix: result.matrix }] : []),
-    ...(result.blocks ?? []),
   ];
 
   return (
