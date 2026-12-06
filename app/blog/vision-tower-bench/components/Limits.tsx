@@ -13,7 +13,7 @@ export default function Limits({ version }: { version: VTBVersion }) {
         <ul className="m-0 list-none p-0 text-[1.02rem] text-vtb-body">
           {version.limits.map((item) => (
             <li
-              key={item.slice(0, 32)}
+              key={item}
               className="relative mt-0 mr-0 mb-3 pl-[18px]"
             >
               <span className="absolute left-0 text-vtb-clay">—</span>

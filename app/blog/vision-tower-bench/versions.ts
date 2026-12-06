@@ -64,9 +64,22 @@ export interface VTBTableCell {
   star?: boolean;
 }
 
+export type VTBTableColumnIndex = 0 | 1 | 2 | 3 | 4 | 5;
+
+export type VTBTableCells = [
+  VTBTableCell,
+  VTBTableCell,
+  VTBTableCell,
+  VTBTableCell,
+  VTBTableCell,
+  VTBTableCell,
+];
+
+export type VTBTableValues = [string, string, string, string, string, string];
+
 export interface VTBTableRow {
   tower: string;
-  cells: VTBTableCell[];
+  cells: VTBTableCells;
   muted?: boolean;
 }
 
@@ -95,16 +108,25 @@ export interface VTBMatrix {
 
 export type VTBResultBlock = { text: string } | { figure: VTBFigure } | { matrix: VTBMatrix };
 
-export interface VTBResult {
+interface VTBResultBase {
   id: string;
   kicker: string;
   title: string;
   body: string;
-  figure?: VTBFigure;
-  matrix?: VTBMatrix;
-  blocks?: VTBResultBlock[];
   separated?: boolean;
 }
+
+export type VTBResult =
+  | (VTBResultBase & {
+      blocks: VTBResultBlock[];
+      figure?: never;
+      matrix?: never;
+    })
+  | (VTBResultBase & {
+      figure?: VTBFigure;
+      matrix?: VTBMatrix;
+      blocks?: never;
+    });
 
 export interface VTBExplorerTower {
   key: string;
@@ -363,20 +385,67 @@ const v1: VTBVersion = {
   ],
 };
 
-const row = (tower: string, values: string[], stars: number[] = [], muted = false): VTBTableRow => ({
+const row = (
+  tower: string,
+  values: VTBTableValues,
+  stars: VTBTableColumnIndex[] = [],
+  muted = false,
+): VTBTableRow => ({
   tower,
-  cells: values.map((value, i) => ({ value, star: stars.includes(i) })),
+  cells: values.map((value, i) => ({
+    value,
+    star: stars.includes(i as VTBTableColumnIndex),
+  })) as VTBTableCells,
   ...(muted ? { muted } : {}),
 });
 
-const tones = { p: "pos", n: "neg", u: "unres" } as const;
-const matrixRow = (name: string, cells: string) => ({
-  name,
-  cells: cells.split(" ").map((c) => ({
-    value: c.slice(1),
-    tone: tones[c[0] as keyof typeof tones],
-  })),
+const tones: Record<string, VTBMatrixTone> = { p: "pos", n: "neg", u: "unres" };
+
+export function parseMatrixRow(name: string, cells: string) {
+  return {
+    name,
+    cells: cells.trim().split(/\s+/).map((token) => {
+      const tone = tones[token[0]];
+      const value = token.slice(1);
+      if (!tone || !value) {
+        throw new Error(
+          `Invalid matrix cell "${token}" in row "${name}" (expected p/n/u prefix + value)`,
+        );
+      }
+      return { value, tone };
+    }),
+  };
+}
+
+const matrixRow = parseMatrixRow;
+
+const resultMeta = ({
+  id,
+  kicker,
+  title,
+  body,
+  separated,
+}: VTBResult): VTBResultBase => ({
+  id,
+  kicker,
+  title,
+  body,
+  ...(separated !== undefined ? { separated } : {}),
 });
+
+export function overrideTower(
+  base: VTBVersion,
+  key: string,
+  changes: Partial<VTBExplorerTower>,
+): VTBExplorerTower {
+  const tower = base.explorerTowers.find((t) => t.key === key);
+  if (!tower) {
+    throw new Error(
+      `Explorer tower "${key}" not found in version "${base.id}"`,
+    );
+  }
+  return { ...tower, ...changes };
+}
 
 const v2: VTBVersion = {
   id: "v2",
@@ -581,11 +650,6 @@ const v2: VTBVersion = {
   ],
 };
 
-const v21Tower = (key: string, changes: Partial<VTBExplorerTower>): VTBExplorerTower => ({
-  ...v2.explorerTowers.find((t) => t.key === key)!,
-  ...changes,
-});
-
 const v21: VTBVersion = {
   ...v2,
   id: "v2.1",
@@ -614,7 +678,7 @@ const v21: VTBVersion = {
   ],
   results: [
     {
-      ...v2.results[0],
+      ...resultMeta(v2.results[0]),
       body: "DINOv2 leads the spatial columns. Muse Glimmer narrowly leads with 1% labels, ahead of GLM 5.3 Flash, and is nominally first with full labels, though the top three are unresolved there.",
       figure: {
         ...v2.results[0].figure!,
@@ -638,14 +702,14 @@ const v21: VTBVersion = {
   },
   limitsHeading: "What v2.1 does not establish",
   explorerTowers: [
-    v21Tower("dinov2", { few: "0.377 · rank 7 of 11" }),
-    v21Tower("minimax_m3", { few: "0.052 · rank 11 of 11" }),
-    v21Tower("glm_5_3_flash", {
+    overrideTower(v2, "dinov2", { few: "0.377 · rank 7 of 11" }),
+    overrideTower(v2, "minimax_m3", { few: "0.052 · rank 11 of 11" }),
+    overrideTower(v2, "glm_5_3_flash", {
       buttonLabel: "GLM 5.3 Flash — ScanNet leader",
       note: "It is second at 1% labels and leads on ScanNet.",
       few: "0.683 · rank 2 of 11",
     }),
-    v21Tower("muse_glimmer", {
+    overrideTower(v2, "muse_glimmer", {
       buttonLabel: "Muse Glimmer — recognition leader",
       note: "Near-uniform speckle. It leads recognition at both label budgets and trails correspondence.",
       few: "0.703 · rank 1 of 11",
@@ -842,11 +906,6 @@ const v3: VTBVersion = {
   ],
 };
 
-const v3Tower = (key: string, changes: Partial<VTBExplorerTower>): VTBExplorerTower => ({
-  ...v3.explorerTowers.find((t) => t.key === key)!,
-  ...changes,
-});
-
 const v4: VTBVersion = {
   ...v3,
   id: "v4",
@@ -1011,10 +1070,10 @@ const v4: VTBVersion = {
     v3.limits[4],
   ],
   explorerTowers: [
-    v3Tower("dinov3", { navi: "0.541 · rank 1 of 21", sem: "0.915 · rank 4 of 22", few: "0.530 · rank 5 of 22" }),
-    v3Tower("dinov2", { navi: "0.539 · rank 2 of 21", sem: "0.908 · rank 5 of 22", few: "0.377 · rank 13 of 22" }),
-    v3Tower("nemotron_3_5_super", { navi: "0.502 · rank 3 of 21", sem: "0.902 · rank 7 of 22", few: "0.480 · rank 7 of 22" }),
-    v3Tower("muse_glimmer", {
+    overrideTower(v3, "dinov3", { navi: "0.541 · rank 1 of 21", sem: "0.915 · rank 4 of 22", few: "0.530 · rank 5 of 22" }),
+    overrideTower(v3, "dinov2", { navi: "0.539 · rank 2 of 21", sem: "0.908 · rank 5 of 22", few: "0.377 · rank 13 of 22" }),
+    overrideTower(v3, "nemotron_3_5_super", { navi: "0.502 · rank 3 of 21", sem: "0.902 · rank 7 of 22", few: "0.480 · rank 7 of 22" }),
+    overrideTower(v3, "muse_glimmer", {
       note: "Near-uniform speckle. It leads 1% recognition and sits in the bottom three on every correspondence set.",
       navi: "0.214 · rank 20 of 21",
       sem: "0.918 · rank 2 of 22",
@@ -1041,11 +1100,6 @@ const v4: VTBVersion = {
     ...v3.changelog,
   ],
 };
-
-const v4Tower = (key: string, changes: Partial<VTBExplorerTower>): VTBExplorerTower => ({
-  ...v4.explorerTowers.find((t) => t.key === key)!,
-  ...changes,
-});
 
 const hfLink = (href: string) =>
   `<a href="${href}" target="_blank" rel="noopener noreferrer">Hugging Face</a>`;
@@ -1159,7 +1213,7 @@ const v41: VTBVersion = {
       ],
     },
     {
-      ...v4.results[1],
+      ...resultMeta(v4.results[1]),
       blocks: [
         {
           figure: {
@@ -1216,9 +1270,9 @@ const v41: VTBVersion = {
     ...v4.limits.slice(4),
   ],
   explorerTowers: [
-    v4Tower("dinov3", { navi: "0.541 · rank 1 of 24", sem: "0.915 · rank 4 of 25", few: "0.530 · rank 5 of 25" }),
-    v4Tower("dinov2", { navi: "0.539 · rank 2 of 24", sem: "0.908 · rank 5 of 25", few: "0.377 · rank 16 of 25" }),
-    v4Tower("nemotron_3_5_super", {
+    overrideTower(v4, "dinov3", { navi: "0.541 · rank 1 of 24", sem: "0.915 · rank 4 of 25", few: "0.530 · rank 5 of 25" }),
+    overrideTower(v4, "dinov2", { navi: "0.539 · rank 2 of 24", sem: "0.908 · rank 5 of 25", few: "0.377 · rank 16 of 25" }),
+    overrideTower(v4, "nemotron_3_5_super", {
       buttonLabel: "Nemotron 3.5 Super VL — best VLM tower",
       plateAlt: "Nemotron 3.5 Super VL tower PCA plate",
       plateLabel: "Nemotron 3.5 Super VL · tower · 28 x 28",
@@ -1227,7 +1281,7 @@ const v41: VTBVersion = {
       sem: "0.902 · rank 7 of 25",
       few: "0.480 · rank 8 of 25",
     }),
-    v4Tower("muse_glimmer", { navi: "0.214 · rank 23 of 24", sem: "0.918 · rank 2 of 25", few: "0.703 · rank 1 of 25" }),
+    overrideTower(v4, "muse_glimmer", { navi: "0.214 · rank 23 of 24", sem: "0.918 · rank 2 of 25", few: "0.703 · rank 1 of 25" }),
   ],
   changelog: [
     { date: "Dec 2026", html: "Vision Tower Bench v4.1 adds three new towers and uses new DeepSeek V4.1 Flash checkpoint." },
@@ -1245,15 +1299,10 @@ const v41: VTBVersion = {
   ],
 };
 
-// To publish a new version, append a new VTBVersion here with its own
-// figure URLs. The selector, ?v= routing, and explorer all key off this list.
 export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41];
 
-export const VTB_DEFAULT_VERSION = "v4.1";
+export const VTB_DEFAULT_VERSION = v41.id;
 
 export function getVTBVersion(id: string | undefined | null): VTBVersion {
-  return (
-    VTB_VERSIONS.find((v) => v.id === id) ??
-    VTB_VERSIONS.find((v) => v.id === VTB_DEFAULT_VERSION)!
-  );
+  return VTB_VERSIONS.find((v) => v.id === id) ?? v41;
 }

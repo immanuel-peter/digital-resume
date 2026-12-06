@@ -65,7 +65,7 @@ export default function CapabilityTable({ version }: { version: VTBVersion }) {
 
       <ul className="mb-24 flex list-disc flex-col gap-1.5 pt-3.5 pl-[18px] text-[0.88rem] text-vtb-mute">
         {version.tableFootnote.map((note) => (
-          <li key={note.slice(0, 32)}>{note}</li>
+          <li key={note}>{note}</li>
         ))}
       </ul>
     </>
