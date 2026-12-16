@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./content/**"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/setup.sh",
+        destination: "https://raw.githubusercontent.com/immanuel-peter/dotfiles/main/setup.sh",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
