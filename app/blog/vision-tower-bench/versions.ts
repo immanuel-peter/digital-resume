@@ -57,6 +57,18 @@ export const POSTPLAN_ASSETS = {
     "https://assets.postplan.link/01M92RHPR1K2K91CRYVR4BFNVZ.png",
   v41Fig8Siblings:
     "https://assets.postplan.link/01M92RHQ0Z373JDDG55QX7AGD3.png",
+  v42Fig2Peaks:
+    "https://assets.postplan.link/01MA1DCQ4MFFS6VPXBABWP5Q5K.png",
+  v42Fig3TowerVsProjector:
+    "https://assets.postplan.link/01MA1DCQNB5B5AFT4QTS2E18Q5.png",
+  v42Fig5Standardize:
+    "https://assets.postplan.link/01MA1DCRE7AP8AG485CC3PYEBT.png",
+  v42Fig6Scatter:
+    "https://assets.postplan.link/01MA1DCS4XQ5V76KG4501KFVYV.png",
+  v42Fig7LabelBudget:
+    "https://assets.postplan.link/01MA1DCSMW2JSEBG3Q35PMZ4E6.png",
+  v42Fig8Siblings:
+    "https://assets.postplan.link/01MA1DCT310F23XZRT2760VYFR.png",
 } as const;
 
 export interface VTBTableCell {
@@ -1252,8 +1264,6 @@ const v41Tower = (key: string, changes: Partial<VTBExplorerTower>): VTBExplorerT
 
 const v41Figure = (i: number, block: number) => (v41.results[i].blocks![block] as { figure: VTBFigure }).figure;
 
-const V42_ASSETS = "/blog/vision-tower-bench";
-
 const v42: VTBVersion = {
   ...v41,
   id: "v4.2",
@@ -1281,7 +1291,7 @@ const v42: VTBVersion = {
         {
           figure: {
             ...v41Figure(0, 0),
-            src: `${V42_ASSETS}/v42-peaks.png`,
+            src: POSTPLAN_ASSETS.v42Fig2Peaks,
             alt: "DIODE depth d1 across relative depth for 25 towers, with stars marking each tower's depth peak",
           },
         },
@@ -1289,7 +1299,7 @@ const v42: VTBVersion = {
         {
           figure: {
             ...v41Figure(0, 2),
-            src: `${V42_ASSETS}/v42-tower-vs-projector.png`,
+            src: POSTPLAN_ASSETS.v42Fig3TowerVsProjector,
             alt: "Final tower layer, best tower layer and projector output on DIODE depth and normal error for 25 towers",
           },
         },
@@ -1312,7 +1322,7 @@ const v42: VTBVersion = {
         {
           figure: {
             ...v41Figure(0, 6),
-            src: `${V42_ASSETS}/v42-standardization-shift.png`,
+            src: POSTPLAN_ASSETS.v42Fig5Standardize,
             alt: "Recognition top-1 at 1% labels for 26 towers, as released and after standardizing channels",
             title: "Standardizing channels rescues nine final layers",
           },
@@ -1325,7 +1335,7 @@ const v42: VTBVersion = {
         {
           figure: {
             ...v41Figure(1, 0),
-            src: `${V42_ASSETS}/v42-semantic-vs-spatial.png`,
+            src: POSTPLAN_ASSETS.v42Fig6Scatter,
             alt: "Scatter of 25 towers: recognition top-1 at 1% labels against NAVI recall at 2 cm",
           },
         },
@@ -1333,7 +1343,7 @@ const v42: VTBVersion = {
         {
           figure: {
             ...v41Figure(1, 2),
-            src: `${V42_ASSETS}/v42-label-budget.png`,
+            src: POSTPLAN_ASSETS.v42Fig7LabelBudget,
             alt: "Recognition top-1 against labelled fraction for 26 towers, channels standardized before PCA",
           },
         },
@@ -1343,7 +1353,7 @@ const v42: VTBVersion = {
       ...v41.results[2],
       figure: {
         ...v41.results[2].figure!,
-        src: `${V42_ASSETS}/v42-family-profiles.png`,
+        src: POSTPLAN_ASSETS.v42Fig8Siblings,
       },
     },
   ],
