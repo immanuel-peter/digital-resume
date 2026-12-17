@@ -1245,11 +1245,137 @@ const v41: VTBVersion = {
   ],
 };
 
+const v41Tower = (key: string, changes: Partial<VTBExplorerTower>): VTBExplorerTower => ({
+  ...v41.explorerTowers.find((t) => t.key === key)!,
+  ...changes,
+});
+
+const v41Figure = (i: number, block: number) => (v41.results[i].blocks![block] as { figure: VTBFigure }).figure;
+
+const V42_ASSETS = "/blog/vision-tower-bench";
+
+const v42: VTBVersion = {
+  ...v41,
+  id: "v4.2",
+  selectorLabel: "v4.2",
+  lede: v41.lede.replace("twenty-five", "twenty-six"),
+  tableFootnote: [
+    ...v41.tableFootnote.slice(0, 3),
+    "MiMo V2.6, Mistral Large 4, Qwen3.8 Flash-Next and Qwen4 35B-A3B have no occlusion entry because outlier channels dominate the final tower layer.",
+    ...v41.tableFootnote.slice(4),
+  ],
+  rows: v41.rows.flatMap((r) => {
+    if (r.tower === "DeepSeek V4.1 Flash 1017") {
+      return [row("DeepSeek V4.1 Flash 1214", ["0.359", "0.870", "0.652", "24.57", "0.397", "30%"])];
+    }
+    if (r.tower === "Qwen3.8 Flash-Next") {
+      return [r, row("Qwen4 35B-A3B", ["0.406", "0.884", "0.654", "24.39", "0.383", "—"])];
+    }
+    return [r];
+  }),
+  results: [
+    {
+      ...v41.results[0],
+      body: v41.results[0].body.replace("Nine of 20", "Eleven of 21"),
+      blocks: [
+        {
+          figure: {
+            ...v41Figure(0, 0),
+            src: `${V42_ASSETS}/v42-peaks.png`,
+            alt: "DIODE depth d1 across relative depth for 25 towers, with stars marking each tower's depth peak",
+          },
+        },
+        { text: "Projectors give most of that loss back. For 17 of 21 VLM towers the projector reads depth better than the final tower layer. Only for GLM 5.3 Flash and Gemma 4 31B does it beat the tower's best layer, and it never does on normals." },
+        {
+          figure: {
+            ...v41Figure(0, 2),
+            src: `${V42_ASSETS}/v42-tower-vs-projector.png`,
+            alt: "Final tower layer, best tower layer and projector output on DIODE depth and normal error for 25 towers",
+          },
+        },
+        v41.results[0].blocks![3],
+        {
+          matrix: {
+            ...(v41.results[0].blocks![4] as { matrix: VTBMatrix }).matrix,
+            rows: (v41.results[0].blocks![4] as { matrix: VTBMatrix }).matrix.rows.flatMap((r) => {
+              if (r.name === "DeepSeek V4.1 Flash 1017") {
+                return [matrixRow("DeepSeek V4.1 Flash 1214", "p+.100 n−.051 p+3.90° u+0.09° n−.009 p+.006 n−.025 n−.043")];
+              }
+              if (r.name === "Qwen3.8 Flash-Next") {
+                return [r, matrixRow("Qwen4 35B-A3B", "p+.199 p+.336 p+17.14° p+15.91° p+.013 p+.026 n−.017 p+.078")];
+              }
+              return [r];
+            }),
+          },
+        },
+        { text: "Recognition has the same problem, with a cheaper fix. Read as released, the final layer of nine VLM towers scores well below what it scores once each channel is standardized, and five of them sit near chance. The information is there, but channel scale hides it from the probe. Standalone encoders score the same either way." },
+        {
+          figure: {
+            ...v41Figure(0, 6),
+            src: `${V42_ASSETS}/v42-standardization-shift.png`,
+            alt: "Recognition top-1 at 1% labels for 26 towers, as released and after standardizing channels",
+            title: "Standardizing channels rescues nine final layers",
+          },
+        },
+      ],
+    },
+    {
+      ...v41.results[1],
+      blocks: [
+        {
+          figure: {
+            ...v41Figure(1, 0),
+            src: `${V42_ASSETS}/v42-semantic-vs-spatial.png`,
+            alt: "Scatter of 25 towers: recognition top-1 at 1% labels against NAVI recall at 2 cm",
+          },
+        },
+        v41.results[1].blocks![1],
+        {
+          figure: {
+            ...v41Figure(1, 2),
+            src: `${V42_ASSETS}/v42-label-budget.png`,
+            alt: "Recognition top-1 against labelled fraction for 26 towers, channels standardized before PCA",
+          },
+        },
+      ],
+    },
+    {
+      ...v41.results[2],
+      figure: {
+        ...v41.results[2].figure!,
+        src: `${V42_ASSETS}/v42-family-profiles.png`,
+      },
+    },
+  ],
+  limitsHeading: "What v4.2 does not establish",
+  limits: [
+    ...v41.limits.slice(0, 2),
+    "Outlier channels dominate the final tower layer of MiMo V2.6 Pro, MiMo V2.6 Flash, Mistral Large 4, Qwen3.8 Flash-Next, and Qwen4 35B-A3B.",
+    ...v41.limits.slice(3),
+  ],
+  explorerTowers: [
+    v41Tower("dinov3", { navi: "0.541 · rank 1 of 25", sem: "0.915 · rank 4 of 26", few: "0.530 · rank 5 of 26" }),
+    v41Tower("dinov2", { navi: "0.539 · rank 2 of 25", sem: "0.908 · rank 5 of 26", few: "0.377 · rank 16 of 26" }),
+    v41Tower("nemotron_3_5_super", { navi: "0.502 · rank 3 of 25", sem: "0.902 · rank 7 of 26", few: "0.480 · rank 8 of 26" }),
+    v41Tower("muse_glimmer", { navi: "0.214 · rank 24 of 25", sem: "0.918 · rank 2 of 26", few: "0.703 · rank 1 of 26" }),
+  ],
+  changelog: [
+    { date: "Dec 2026", html: "Vision Tower Bench v4.2 adds Qwen4 35B-A3B and uses the DeepSeek V4.1 Flash 1214 checkpoint." },
+    { date: "Dec 2026", html: `Vision Tower for Qwen4 35B-A3B published on ${hfLink("https://huggingface.co/immanuelpeter/Qwen4-35B-A3B-Vision")}.` },
+    { date: "Dec 2026", html: "Vision Tower Bench v4.1 adds three new towers and uses the DeepSeek V4.1 Flash 1017 checkpoint." },
+    ...v41.changelog.slice(1).map((c) =>
+      c.html.startsWith("Vision Towers for Inkling 2 Small ")
+        ? { ...c, html: c.html.replace("Vision Towers", "Vision Tower") }
+        : { ...c, html: c.html.replace("the Oct. 17 checkpoint", "the 1017 checkpoint") },
+    ),
+  ],
+};
+
 // To publish a new version, append a new VTBVersion here with its own
 // figure URLs. The selector, ?v= routing, and explorer all key off this list.
-export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41];
+export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41, v42];
 
-export const VTB_DEFAULT_VERSION = "v4.1";
+export const VTB_DEFAULT_VERSION = "v4.2";
 
 export function getVTBVersion(id: string | undefined | null): VTBVersion {
   return (
