@@ -1,6 +1,6 @@
 # Immanuel Peter
 
-Member of Technical Staff Intern @ Tensormesh · CS, Physics & Math @ UChicago '28
+Member of Technical Staff Intern @ Tensormesh · CS & Physics @ UChicago '28
 
 [Résumé](https://ipeter.dev/resume.pdf) · [Blog](https://ipeter.dev/blog) · [GitHub](https://github.com/immanuel-peter) · [Hugging Face](https://huggingface.co/immanuelpeter) · [Twitter/X](https://x.com/moby763canary21) · [LinkedIn](https://www.linkedin.com/in/immanuel-peter) · [Email](mailto:hello@ipeter.dev)
 
@@ -9,7 +9,7 @@ Member of Technical Staff Intern @ Tensormesh · CS, Physics & Math @ UChicago '
 **I work on multimodal and physical AI.**
 
 - **Work:** MTS Intern at Tensormesh
-- **Study:** CS, Physics, & Math at UChicago
+- **Study:** CS & Physics at UChicago
 - **Interests:** Vision, Multimodal, World Models, Physical AI
 - **Current:** [Late ≠ last](https://ipeter.dev/blog/late-not-last)
 - **Hugging Face:** {{huggingface}}
@@ -141,7 +141,7 @@ Turns any public GitHub PR URL into a streaming AI code review powered by Grok 4
 ## Education
 
 ### University of Chicago · 2024 – 2028
-B.S. Computer Science, B.A. Physics, B.A. Mathematics
+B.S. Computer Science, B.A. Physics
 
 **Computer Science courses:**
 - Introduction to Computer Science I

@@ -18,7 +18,7 @@ const About = ({ downloads }: { downloads: HuggingFaceDownloads | null }) => (
     </h1>
     <dl className="mt-[72px] max-w-[820px] border-b border-[#e8e8e5]">
       <Fact label="Work">MTS Intern at Tensormesh</Fact>
-      <Fact label="Study">CS, Physics, &amp; Math at UChicago</Fact>
+      <Fact label="Study">CS &amp; Physics at UChicago</Fact>
       <Fact label="Interests">Vision, Multimodal, World Models, Physical AI</Fact>
       <Fact label="Current">
         <Link href="/blog/late-not-last" className="mn-link">

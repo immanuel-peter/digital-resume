@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "University of Chicago Computer Science",
     "University of Chicago CS",
     "University of Chicago Physics",
-    "University of Chicago Math",
     "University of Chicago",
   ],
   creator: "Immanuel Peter",
