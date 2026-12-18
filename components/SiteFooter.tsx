@@ -1,4 +1,4 @@
-const LAST_UPDATED = "October 2026";
+const LAST_UPDATED = "December 2026";
 
 export default function SiteFooter() {
   return (

@@ -11,7 +11,7 @@ Member of Technical Staff Intern @ Tensormesh · CS, Physics & Math @ UChicago '
 - **Work:** MTS Intern at Tensormesh
 - **Study:** CS, Physics, & Math at UChicago
 - **Interests:** Vision, Multimodal, World Models, Physical AI
-- **Current:** [Vision Tower Bench](https://ipeter.dev/blog/vision-tower-bench)
+- **Current:** [Late ≠ last](https://ipeter.dev/blog/late-not-last)
 - **Hugging Face:** {{huggingface}}
 - **GitHub:** Top 2% of devs · [GitHub stats](https://git-wrapped.com/profiles/immanuel-peter)
 
@@ -27,6 +27,15 @@ Need a quick crash course on me? Check out my [resume](https://ipeter.dev/resume
 A benchmark that isolates the vision Tower from the rest of a VLM. Probes twenty-six frozen Towers (DINOv2, DINOv3, SigLIP2, PE-Lang L, and twenty-two extracted from multimodal LLMs) across recognition, geometry, cross-view correspondence, and occlusion, with paired bootstrap intervals and published Tower extracts on Hugging Face.
 
 `Python` `PyTorch` `Hugging Face` `uv` · [Report](https://ipeter.dev/blog/vision-tower-bench) · [Code](https://github.com/immanuel-peter/vision-tower-bench) · [Towers](https://huggingface.co/collections/immanuelpeter/vision-heads)
+
+---
+
+### [Late ≠ last](https://ipeter.dev/blog/late-not-last) · 2026
+> Do spatial questions want a middle layer?
+
+A follow-up to Vision Tower Bench. Trains 24 small VLMs (frozen encoder and Qwen3-4B, trained projector) that differ only in which encoder layer they read. General VQA peaked late but not always at the final layer, and the spatial results did not hold up to a black-image check, seed noise, or correlation analysis.
+
+`Python` `PyTorch` `Hugging Face` `uv` · [Report](https://ipeter.dev/blog/late-not-last)
 
 ---
 

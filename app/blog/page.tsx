@@ -9,6 +9,12 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const posts = [
   {
+    slug: 'late-not-last',
+    title: 'Late ≠ last',
+    description: 'Do spatial questions want a middle layer?',
+    date: '2026-12',
+  },
+  {
     slug: 'vision-tower-bench',
     title: 'Vision Tower Bench',
     description: 'Choosing a vision tower for a text-only LLM',

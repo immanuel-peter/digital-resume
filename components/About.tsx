@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatNumber, type HuggingFaceDownloads } from "@/lib/huggingface";
 
@@ -20,9 +21,9 @@ const About = ({ downloads }: { downloads: HuggingFaceDownloads | null }) => (
       <Fact label="Study">CS, Physics, &amp; Math at UChicago</Fact>
       <Fact label="Interests">Vision, Multimodal, World Models, Physical AI</Fact>
       <Fact label="Current">
-        <a href="#vtb" className="mn-link">
-          Vision Tower Bench
-        </a>
+        <Link href="/blog/late-not-last" className="mn-link">
+          Late ≠ last
+        </Link>
       </Fact>
       {downloads && (
         <Fact label="Hugging Face">
