@@ -57,6 +57,21 @@ const featured: FeaturedProject[] = [
     tech: ["python", "pytorch", "huggingface", "uv"],
   },
   {
+    id: "late-not-last",
+    title: "Late ≠ last",
+    year: "2026",
+    description: "Do spatial questions want a middle layer?",
+    images: [
+      {
+        src: "https://assets.postplan.link/01MA46NZHH3ESF7Q2SKQMFW1FF.png",
+        alt: "Best GQA layer for six frozen encoders",
+      },
+    ],
+    caption: "Where general questions peaked in six frozen encoders.",
+    links: [{ label: "Report", href: "/blog/late-not-last" }],
+    tech: ["python", "pytorch", "huggingface", "uv"],
+  },
+  {
     id: "automoe",
     title: "AutoMoE",
     year: "2025",
