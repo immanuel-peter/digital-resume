@@ -76,11 +76,12 @@ export interface VTBTableCell {
   star?: boolean;
 }
 
+export type VTBTableBadge = "new" | "updated";
+
 export interface VTBTableRow {
   tower: string;
   cells: VTBTableCell[];
   muted?: boolean;
-  badge?: "new" | "updated";
 }
 
 export interface VTBFigure {
@@ -1277,10 +1278,10 @@ const v42: VTBVersion = {
   ],
   rows: v41.rows.flatMap((r) => {
     if (r.tower === "DeepSeek V4.1 Flash 1017") {
-      return [{ ...row("DeepSeek V4.1 Flash 1214", ["0.359", "0.870", "0.652", "24.57", "0.397", "30%"]), badge: "updated" }];
+      return [row("DeepSeek V4.1 Flash 1214", ["0.359", "0.870", "0.652", "24.57", "0.397", "30%"])];
     }
     if (r.tower === "Qwen3.8 Flash-Next") {
-      return [r, { ...row("Qwen4 35B-A3B", ["0.406", "0.884", "0.654", "24.39", "0.383", "—"]), badge: "new" }];
+      return [r, row("Qwen4 35B-A3B", ["0.406", "0.884", "0.654", "24.39", "0.383", "—"])];
     }
     return [r];
   }),
@@ -1387,6 +1388,13 @@ const v42: VTBVersion = {
 export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41, v42];
 
 export const VTB_DEFAULT_VERSION = "v4.2";
+
+export const VTB_ROW_BADGES: Record<string, Record<string, VTBTableBadge>> = {
+  "v4.2": {
+    "DeepSeek V4.1 Flash 1214": "updated",
+    "Qwen4 35B-A3B": "new",
+  },
+};
 
 export function getVTBVersion(id: string | undefined | null): VTBVersion {
   return (

@@ -1,6 +1,6 @@
-import type { VTBTableRow, VTBVersion } from "../versions";
+import { VTB_ROW_BADGES, type VTBTableBadge, type VTBVersion } from "../versions";
 
-const BADGES: Record<NonNullable<VTBTableRow["badge"]>, { label: string; className: string }> = {
+const BADGES: Record<VTBTableBadge, { label: string; className: string }> = {
   new: { label: "New", className: "bg-vtb-poswash text-vtb-pos" },
   updated: { label: "Updated", className: "bg-vtb-updwash text-vtb-upd" },
 };
@@ -15,6 +15,8 @@ const TABLE_COLUMNS = [
 ];
 
 export default function CapabilityTable({ version }: { version: VTBVersion }) {
+  const rowBadges = VTB_ROW_BADGES[version.id];
+
   return (
     <>
       <div className="mb-6 flex scroll-mt-6 flex-col gap-4" id="table">
@@ -45,32 +47,35 @@ export default function CapabilityTable({ version }: { version: VTBVersion }) {
             </tr>
           </thead>
           <tbody className="font-vtbmono text-[0.85rem] tabular-nums">
-            {version.rows.map((row) => (
-              <tr key={row.tower} className={row.muted ? "text-vtb-mute" : ""}>
-                <td className="border-b border-vtb-linesoft py-[13px] pr-3.5 pl-0">
-                  <span className="inline-flex items-center gap-2 whitespace-nowrap font-display text-[0.95rem] font-semibold text-vtb-ink">
-                    {row.tower}
-                    {row.badge && (
-                      <span
-                        className={`inline-flex h-[18px] items-center rounded-full px-[7px] text-[10px] font-bold tracking-[0.08em] uppercase ${BADGES[row.badge].className}`}
-                      >
-                        {BADGES[row.badge].label}
-                      </span>
-                    )}
-                  </span>
-                </td>
-                {row.cells.map((cell, i) => (
-                  <td
-                    key={i}
-                    className={`border-b border-vtb-linesoft px-3.5 py-[13px] text-right ${
-                      cell.star ? "font-medium text-vtb-clay" : ""
-                    }`}
-                  >
-                    {cell.value}
+            {version.rows.map((row) => {
+              const badge = rowBadges?.[row.tower];
+              return (
+                <tr key={row.tower} className={row.muted ? "text-vtb-mute" : ""}>
+                  <td className="border-b border-vtb-linesoft py-[13px] pr-3.5 pl-0">
+                    <span className="inline-flex items-center gap-2 whitespace-nowrap font-display text-[0.95rem] font-semibold text-vtb-ink">
+                      {row.tower}
+                      {badge && (
+                        <span
+                          className={`inline-flex h-[18px] items-center rounded-full px-[7px] text-[10px] font-bold tracking-[0.08em] uppercase ${BADGES[badge].className}`}
+                        >
+                          {BADGES[badge].label}
+                        </span>
+                      )}
+                    </span>
                   </td>
-                ))}
-              </tr>
-            ))}
+                  {row.cells.map((cell, i) => (
+                    <td
+                      key={i}
+                      className={`border-b border-vtb-linesoft px-3.5 py-[13px] text-right ${
+                        cell.star ? "font-medium text-vtb-clay" : ""
+                      }`}
+                    >
+                      {cell.value}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
