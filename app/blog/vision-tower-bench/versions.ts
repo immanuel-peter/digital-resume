@@ -76,6 +76,8 @@ export interface VTBTableCell {
   star?: boolean;
 }
 
+export type VTBTableBadge = "new" | "updated";
+
 export interface VTBTableRow {
   tower: string;
   cells: VTBTableCell[];
@@ -1386,6 +1388,13 @@ const v42: VTBVersion = {
 export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41, v42];
 
 export const VTB_DEFAULT_VERSION = "v4.2";
+
+export const VTB_ROW_BADGES: Record<string, Record<string, VTBTableBadge>> = {
+  "v4.2": {
+    "DeepSeek V4.1 Flash 1214": "updated",
+    "Qwen4 35B-A3B": "new",
+  },
+};
 
 export function getVTBVersion(id: string | undefined | null): VTBVersion {
   return (
