@@ -80,6 +80,7 @@ export interface VTBTableRow {
   tower: string;
   cells: VTBTableCell[];
   muted?: boolean;
+  badge?: "new" | "updated";
 }
 
 export interface VTBFigure {
@@ -1276,10 +1277,10 @@ const v42: VTBVersion = {
   ],
   rows: v41.rows.flatMap((r) => {
     if (r.tower === "DeepSeek V4.1 Flash 1017") {
-      return [row("DeepSeek V4.1 Flash 1214", ["0.359", "0.870", "0.652", "24.57", "0.397", "30%"])];
+      return [{ ...row("DeepSeek V4.1 Flash 1214", ["0.359", "0.870", "0.652", "24.57", "0.397", "30%"]), badge: "updated" }];
     }
     if (r.tower === "Qwen3.8 Flash-Next") {
-      return [r, row("Qwen4 35B-A3B", ["0.406", "0.884", "0.654", "24.39", "0.383", "—"])];
+      return [r, { ...row("Qwen4 35B-A3B", ["0.406", "0.884", "0.654", "24.39", "0.383", "—"]), badge: "new" }];
     }
     return [r];
   }),

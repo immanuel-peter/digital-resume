@@ -1,4 +1,9 @@
-import type { VTBVersion } from "../versions";
+import type { VTBTableRow, VTBVersion } from "../versions";
+
+const BADGES: Record<NonNullable<VTBTableRow["badge"]>, { label: string; className: string }> = {
+  new: { label: "New", className: "bg-vtb-poswash text-vtb-pos" },
+  updated: { label: "Updated", className: "bg-vtb-updwash text-vtb-upd" },
+};
 
 const TABLE_COLUMNS = [
   { head: "Few-label", sub: "1% top-1 ↑" },
@@ -43,8 +48,15 @@ export default function CapabilityTable({ version }: { version: VTBVersion }) {
             {version.rows.map((row) => (
               <tr key={row.tower} className={row.muted ? "text-vtb-mute" : ""}>
                 <td className="border-b border-vtb-linesoft py-[13px] pr-3.5 pl-0">
-                  <span className="font-display text-[0.95rem] font-semibold text-vtb-ink">
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap font-display text-[0.95rem] font-semibold text-vtb-ink">
                     {row.tower}
+                    {row.badge && (
+                      <span
+                        className={`inline-flex h-[18px] items-center rounded-full px-[7px] text-[10px] font-bold tracking-[0.08em] uppercase ${BADGES[row.badge].className}`}
+                      >
+                        {BADGES[row.badge].label}
+                      </span>
+                    )}
                   </span>
                 </td>
                 {row.cells.map((cell, i) => (
