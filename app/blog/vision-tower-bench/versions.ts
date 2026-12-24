@@ -83,17 +83,19 @@ export const POSTPLAN_ASSETS = {
     "https://assets.postplan.link/01MAKGBAFM43BSTX4BGRY92S6T.svg",
 } as const;
 
-export interface VTBTableCell {
-  value: string;
-  star?: boolean;
-}
-
 export type VTBTableBadge = "new" | "updated";
+
+export type VTBCapability = "few" | "full" | "depth" | "normals" | "view" | "occlusion";
+
+export interface VTBTableNote {
+  text: string;
+  /** Capability tabs that show the note. Omit to show it on every tab. */
+  on?: VTBCapability[];
+}
 
 export interface VTBTableRow {
   tower: string;
-  cells: VTBTableCell[];
-  muted?: boolean;
+  cells: string[];
 }
 
 export interface VTBFigure {
@@ -158,8 +160,7 @@ export interface VTBVersion {
   why: string;
   axes: { title: string; body: string }[];
   tableHeading: string;
-  tableNote: string;
-  tableFootnote: string[];
+  tableFootnote: VTBTableNote[];
   rows: VTBTableRow[];
   method: string[];
   fig1: VTBFigure;
@@ -219,79 +220,17 @@ const v1: VTBVersion = {
     },
   ],
   tableHeading: "Capability Profiles",
-  tableNote:
-    "Each column measures a different capability, so the results are not combined into an overall score. Some apparent differences are too small to distinguish on the current test set.",
   tableFootnote: [
-    "Muse Glimmer and SigLIP2 are unresolved at full-label recognition. Estimated difference: +0.004, paired 95% interval: [−0.004, +0.012].",
-    "↑ higher is better, ↓ lower is better.",
+    { on: ["full"], text: "Muse Glimmer and SigLIP2 are unresolved at full-label recognition. Estimated difference: +0.004, paired 95% interval: [−0.004, +0.012]." },
+    { text: "↑ higher is better, ↓ lower is better." },
   ],
   rows: [
-    {
-      tower: "DINOv2",
-      cells: [
-        { value: "0.369" },
-        { value: "0.908" },
-        { value: "0.702", star: true },
-        { value: "18.85", star: true },
-        { value: "0.539", star: true },
-        { value: "52%" },
-      ],
-    },
-    {
-      tower: "SigLIP2",
-      cells: [
-        { value: "0.656", star: true },
-        { value: "0.917" },
-        { value: "0.670" },
-        { value: "23.90" },
-        { value: "0.401" },
-        { value: "49%" },
-      ],
-    },
-    {
-      tower: "Muse Glimmer",
-      cells: [
-        { value: "0.433" },
-        { value: "0.921" },
-        { value: "0.659" },
-        { value: "24.30" },
-        { value: "0.214" },
-        { value: "52%" },
-      ],
-    },
-    {
-      tower: "Kimi K2.6",
-      cells: [
-        { value: "0.345" },
-        { value: "0.886" },
-        { value: "0.660" },
-        { value: "25.51" },
-        { value: "0.365" },
-        { value: "28%" },
-      ],
-    },
-    {
-      tower: "Qwen3.8",
-      cells: [
-        { value: "0.245" },
-        { value: "0.879" },
-        { value: "0.674" },
-        { value: "24.24" },
-        { value: "0.378" },
-        { value: "30%" },
-      ],
-    },
-    {
-      tower: "Kimi K3",
-      cells: [
-        { value: "0.219" },
-        { value: "0.837" },
-        { value: "0.655" },
-        { value: "27.03" },
-        { value: "0.333" },
-        { value: "20%" },
-      ],
-    },
+    { tower: "DINOv2", cells: ["0.369", "0.908", "0.702", "18.85", "0.539", "52%"] },
+    { tower: "SigLIP2", cells: ["0.656", "0.917", "0.670", "23.90", "0.401", "49%"] },
+    { tower: "Muse Glimmer", cells: ["0.433", "0.921", "0.659", "24.30", "0.214", "52%"] },
+    { tower: "Kimi K2.6", cells: ["0.345", "0.886", "0.660", "25.51", "0.365", "28%"] },
+    { tower: "Qwen3.8", cells: ["0.245", "0.879", "0.674", "24.24", "0.378", "30%"] },
+    { tower: "Kimi K3", cells: ["0.219", "0.837", "0.655", "27.03", "0.333", "20%"] },
   ],
   method: [
     "Towers stay frozen. We tap eight Relative Depth points, plus merged and projected when present. Features cache once; only the readout trains. Recognition is a 1.6M attention pool on ImageNet-100, geometry is Probe3D decoders on DIODE, and correspondence is training-free matching.",
@@ -391,11 +330,7 @@ const v1: VTBVersion = {
   ],
 };
 
-const row = (tower: string, values: string[], stars: number[] = [], muted = false): VTBTableRow => ({
-  tower,
-  cells: values.map((value, i) => ({ value, star: stars.includes(i) })),
-  ...(muted ? { muted } : {}),
-});
+const row = (tower: string, cells: string[]): VTBTableRow => ({ tower, cells });
 
 const tones = { p: "pos", n: "neg", u: "unres" } as const;
 const matrixRow = (name: string, cells: string) => ({
@@ -429,25 +364,23 @@ const v2: VTBVersion = {
     v1.axes[3],
   ],
   tableHeading: "Capability Profiles",
-  tableNote:
-    "Each column measures a separate capability. Close values may be unresolved.",
   tableFootnote: [
-    "Muse Glimmer, GLM 5.3 Flash, and SigLIP2 are unresolved at full labels.",
-    "Depth and normals use the best matched tower layer. NAVI uses the final tower layer.",
-    "↑ higher is better, ↓ lower is better.",
+    { on: ["full"], text: "Muse Glimmer, GLM 5.3 Flash, and SigLIP2 are unresolved at full labels." },
+    { on: ["depth", "normals", "view"], text: "Depth and normals use the best matched tower layer. NAVI uses the final tower layer." },
+    { text: "↑ higher is better, ↓ lower is better." },
   ],
   rows: [
-    row("DINOv2", ["0.369", "0.908", "0.702", "18.85", "0.539", "52%"], [2, 3, 4, 5]),
+    row("DINOv2", ["0.369", "0.908", "0.702", "18.85", "0.539", "52%"]),
     row("SigLIP2", ["0.656", "0.917", "0.670", "23.90", "0.401", "49%"]),
-    row("Muse Glimmer", ["0.433", "0.921", "0.659", "24.30", "0.214", "52%"], [1, 5]),
-    row("GLM 5.3 Flash", ["0.675", "0.919", "0.643", "24.35", "0.382", "45%"], [0]),
+    row("Muse Glimmer", ["0.433", "0.921", "0.659", "24.30", "0.214", "52%"]),
+    row("GLM 5.3 Flash", ["0.675", "0.919", "0.643", "24.35", "0.382", "45%"]),
     row("Nemotron Omni", ["0.523", "0.903", "0.641", "24.39", "0.419", "46%"]),
     row("Kimi K2.6", ["0.345", "0.886", "0.659", "25.51", "0.365", "28%"]),
     row("Qwen3.8", ["0.245", "0.879", "0.674", "24.24", "0.378", "30%"]),
     row("DeepSeek V4.1", ["0.245", "0.874", "0.654", "25.27", "0.392", "35%"]),
     row("Gemma 4", ["0.316", "0.874", "0.555", "27.25", "0.304", "30%"]),
     row("Kimi K3", ["0.219", "0.837", "0.655", "27.03", "0.333", "20%"]),
-    row("MiniMax M3", ["0.048", "0.342", "0.542", "31.48", "0.235", "18%"], [], true),
+    row("MiniMax M3", ["0.048", "0.342", "0.542", "31.48", "0.235", "18%"]),
   ],
   method: [
     "Towers stay frozen. We tap eight depths plus merged and projected stages. Features cache once; only the readouts train. Recognition uses ImageNet-100, geometry uses DIODE and KITTI, and correspondence uses NAVI, ScanNet and SPair.",
@@ -620,13 +553,13 @@ const v21: VTBVersion = {
   selectorLabel: "v2.1",
   tableFootnote: [
     v2.tableFootnote[0],
-    "Muse Glimmer and GLM 5.3 Flash are 2 points apart on 1% labels.",
+    { on: ["few"], text: "Muse Glimmer and GLM 5.3 Flash are 2 points apart on 1% labels." },
     ...v2.tableFootnote.slice(1),
   ],
   rows: [
-    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"], [2, 3, 4, 5]),
+    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"]),
     row("SigLIP2", ["0.656", "0.917", "0.670", "23.90", "0.401", "49%"]),
-    row("Muse Glimmer", ["0.703", "0.921", "0.659", "24.30", "0.214", "52%"], [0, 1, 5]),
+    row("Muse Glimmer", ["0.703", "0.921", "0.659", "24.30", "0.214", "52%"]),
     row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"]),
     row("Nemotron Omni", ["0.544", "0.903", "0.641", "24.39", "0.419", "46%"]),
     row("Kimi K2.6", ["0.388", "0.886", "0.659", "25.51", "0.365", "28%"]),
@@ -634,7 +567,7 @@ const v21: VTBVersion = {
     row("DeepSeek V4.1", ["0.369", "0.874", "0.654", "25.27", "0.392", "35%"]),
     row("Gemma 4", ["0.329", "0.874", "0.555", "27.25", "0.304", "30%"]),
     row("Kimi K3", ["0.228", "0.837", "0.655", "27.03", "0.333", "20%"]),
-    row("MiniMax M3", ["0.052", "0.342", "0.542", "31.48", "0.235", "18%"], [], true),
+    row("MiniMax M3", ["0.052", "0.342", "0.542", "31.48", "0.235", "18%"]),
   ],
   method: [
     v2.method[0],
@@ -700,18 +633,18 @@ const v3: VTBVersion = {
     { n: "Finding 3", title: "Few labels separate towers that full labels cannot", href: "#result-3" },
   ],
   tableFootnote: [
-    "Recognition standardizes channels before PCA. GLM 5.3 Flash, Muse Glimmer, SigLIP2 and DINOv3 sit within 0.004 at full labels; treat them as tied.",
-    "Depth and normals use the best matched tower layer. NAVI uses the final tower layer.",
-    "Nemotron 3.5 Bolt ships without its tower stage, so recognition reads its merged stage.",
-    "One outlier channel dominates MiMo V2.6's final tower layer, which leaves its occlusion readout at chance.",
-    "↑ higher is better, ↓ lower is better.",
+    { on: ["few", "full"], text: "Recognition standardizes channels before PCA. GLM 5.3 Flash, Muse Glimmer, SigLIP2 and DINOv3 sit within 0.004 at full labels; treat them as tied." },
+    { on: ["depth", "normals", "view"], text: "Depth and normals use the best matched tower layer. NAVI uses the final tower layer." },
+    { on: ["few", "full"], text: "Nemotron 3.5 Bolt ships without its tower stage, so recognition reads its merged stage." },
+    { on: ["occlusion"], text: "One outlier channel dominates MiMo V2.6's final tower layer, which leaves its occlusion readout at chance." },
+    { text: "↑ higher is better, ↓ lower is better." },
   ],
   rows: [
-    row("DINOv3", ["0.530", "0.915", "0.768", "19.08", "0.541", "40%"], [2, 4]),
-    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"], [3, 5]),
+    row("DINOv3", ["0.530", "0.915", "0.768", "19.08", "0.541", "40%"]),
+    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"]),
     row("SigLIP2", ["0.656", "0.917", "0.670", "23.90", "0.401", "49%"]),
-    row("Muse Glimmer", ["0.703", "0.918", "0.659", "24.30", "0.214", "52%"], [0]),
-    row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"], [1]),
+    row("Muse Glimmer", ["0.703", "0.918", "0.659", "24.30", "0.214", "52%"]),
+    row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"]),
     row("Nemotron 3.5 Super", ["0.480", "0.902", "0.690", "23.06", "0.502", "36%"]),
     row("Nemotron 3 Omni", ["0.544", "0.905", "0.641", "24.39", "0.419", "46%"]),
     row("Nemotron 3.5 Bolt", ["0.484", "0.895", "—", "—", "—", "—"]),
@@ -722,7 +655,7 @@ const v3: VTBVersion = {
     row("Kimi K3", ["0.228", "0.852", "0.655", "27.03", "0.333", "20%"]),
     row("MiMo V2.6 Pro", ["0.240", "0.825", "0.648", "25.53", "0.363", "—"]),
     row("MiMo V2.6 Flash", ["0.239", "0.830", "0.653", "25.55", "0.367", "—"]),
-    row("MiniMax M3", ["0.052", "0.324", "0.543", "31.48", "0.235", "18%"], [], true),
+    row("MiniMax M3", ["0.052", "0.324", "0.543", "31.48", "0.235", "18%"]),
   ],
   method: [
     v2.method[0],
@@ -887,17 +820,17 @@ const v4: VTBVersion = {
   ],
   tableFootnote: [
     ...v3.tableFootnote.slice(0, 3),
-    "MiMo V2.6, Mistral Large 4 and Qwen3.8 Flash-Next have no occlusion entry because outlier channels dominate the final tower layer.",
+    { on: ["occlusion"], text: "MiMo V2.6, Mistral Large 4 and Qwen3.8 Flash-Next have no occlusion entry because outlier channels dominate the final tower layer." },
     ...v3.tableFootnote.slice(4),
   ],
   rows: [
-    row("DINOv3", ["0.530", "0.915", "0.768", "19.08", "0.541", "40%"], [2, 4]),
-    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"], [3, 5]),
+    row("DINOv3", ["0.530", "0.915", "0.768", "19.08", "0.541", "40%"]),
+    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"]),
     row("SigLIP2", ["0.656", "0.917", "0.670", "23.90", "0.401", "49%"]),
     row("PE-Lang L", ["0.400", "0.888", "0.698", "26.01", "0.414", "27%"]),
     row("Inkling 2 Small", ["0.403", "0.901", "0.687", "24.28", "0.434", "25%"]),
-    row("Muse Glimmer", ["0.703", "0.918", "0.659", "24.30", "0.214", "52%"], [0]),
-    row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"], [1]),
+    row("Muse Glimmer", ["0.703", "0.918", "0.659", "24.30", "0.214", "52%"]),
+    row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"]),
     row("Nemotron 3.5 Super", ["0.480", "0.902", "0.690", "23.06", "0.502", "36%"]),
     row("Nemotron 3 Omni", ["0.544", "0.905", "0.641", "24.39", "0.419", "46%"]),
     row("Nemotron 3.5 Bolt", ["0.484", "0.895", "—", "—", "—", "—"]),
@@ -1090,14 +1023,14 @@ const v41: VTBVersion = {
     { n: "Finding 3", title: "Family sets the profile, but the task picks the sibling.", href: "#result-3" },
   ],
   rows: [
-    row("DINOv3", ["0.530", "0.915", "0.768", "19.08", "0.541", "40%"], [2, 4]),
-    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"], [3, 5]),
+    row("DINOv3", ["0.530", "0.915", "0.768", "19.08", "0.541", "40%"]),
+    row("DINOv2", ["0.377", "0.908", "0.702", "18.85", "0.539", "52%"]),
     row("SigLIP2", ["0.656", "0.917", "0.670", "23.90", "0.401", "49%"]),
     row("PE-Lang L", ["0.400", "0.888", "0.698", "26.01", "0.414", "27%"]),
     row("Inkling 2 Small", ["0.403", "0.901", "0.687", "24.28", "0.434", "25%"]),
     row("Inkling 2 Mini", ["0.496", "0.900", "0.686", "24.01", "0.428", "27%"]),
-    row("Muse Glimmer", ["0.703", "0.918", "0.659", "24.30", "0.214", "52%"], [0]),
-    row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"], [1]),
+    row("Muse Glimmer", ["0.703", "0.918", "0.659", "24.30", "0.214", "52%"]),
+    row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"]),
     row("Nemotron 3.5 Super VL", ["0.480", "0.902", "0.690", "23.06", "0.502", "36%"]),
     row("Nemotron 3 Nano Omni", ["0.544", "0.905", "0.641", "24.39", "0.419", "46%"]),
     row("Nemotron 3.5 Bolt", ["0.484", "0.895", "—", "—", "—", "—"]),
@@ -1287,7 +1220,7 @@ const v42: VTBVersion = {
   lede: v41.lede.replace("twenty-five", "twenty-six"),
   tableFootnote: [
     ...v41.tableFootnote.slice(0, 3),
-    "MiMo V2.6, Mistral Large 4, Qwen3.8 Flash-Next and Qwen4 35B-A3B have no occlusion entry because outlier channels dominate the final tower layer.",
+    { on: ["occlusion"], text: "MiMo V2.6, Mistral Large 4, Qwen3.8 Flash-Next and Qwen4 35B-A3B have no occlusion entry because outlier channels dominate the final tower layer." },
     ...v41.tableFootnote.slice(4),
   ],
   rows: v41.rows.flatMap((r) => {
@@ -1412,9 +1345,9 @@ const v5: VTBVersion = {
     { n: "Finding 3", title: "Newer checkpoints can regress the vision tower", href: "#result-3" },
   ],
   tableFootnote: [
-    "Recognition standardizes channels before PCA. GLM 5.3 Flash, SigLIP2 and DINOv3 sit within 0.004 at full labels; treat them as tied.",
+    { on: ["few", "full"], text: "Recognition standardizes channels before PCA. GLM 5.3 Flash, SigLIP2 and DINOv3 sit within 0.004 at full labels; treat them as tied." },
     ...v42.tableFootnote.slice(1, 3),
-    "MiMo V2.6, Mistral Large 4, Mistral 5 Nano, Qwen3.8 Flash-Next and Qwen4 35B-A3B have no occlusion entry because outlier channels dominate the final tower layer.",
+    { on: ["occlusion"], text: "MiMo V2.6, Mistral Large 4, Mistral 5 Nano, Qwen3.8 Flash-Next and Qwen4 35B-A3B have no occlusion entry because outlier channels dominate the final tower layer." },
     ...v42.tableFootnote.slice(4),
   ],
   rows: v42.rows.flatMap((r) => {
@@ -1422,7 +1355,7 @@ const v5: VTBVersion = {
       return [row("Muse Glimmer 1.5", ["0.519", "0.914", "0.656", "26.13", "0.228", "46%"])];
     }
     if (r.tower === "GLM 5.3 Flash") {
-      return [row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"], [0, 1])];
+      return [row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"])];
     }
     if (r.tower === "Mistral Large 4") {
       return [r, row("Mistral 5 Nano", ["0.280", "0.869", "0.649", "24.97", "0.173", "—"])];
@@ -1561,6 +1494,8 @@ const v5: VTBVersion = {
 export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41, v42, v5];
 
 export const VTB_DEFAULT_VERSION = "v5";
+
+export const VTB_STANDALONE_ENCODERS = new Set(["DINOv3", "DINOv2", "SigLIP2", "PE-Lang L"]);
 
 export const VTB_ROW_BADGES: Record<string, Record<string, VTBTableBadge>> = {
   "v4.2": {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import CapabilityTable from "./components/CapabilityTable";
+import CapabilityProfiles from "./components/CapabilityProfiles";
 import Changelog from "./components/Changelog";
 import Explorer from "./components/Explorer";
 import FigureBlock from "./components/FigureBlock";
@@ -60,7 +60,7 @@ export default function VisionTowerBenchClient({
         />
         <Why version={version} />
         <Axes version={version} />
-        <CapabilityTable version={version} />
+        <CapabilityProfiles version={version} />
         <Method version={version} />
         <FigureBlock figure={version.fig1} className="mb-[100px]" onZoom={setLightbox} />
         <ResultsHeading version={version} />
