@@ -69,6 +69,18 @@ export const POSTPLAN_ASSETS = {
     "https://assets.postplan.link/01MA1DCSMW2JSEBG3Q35PMZ4E6.png",
   v42Fig8Siblings:
     "https://assets.postplan.link/01MA1DCT310F23XZRT2760VYFR.png",
+  v5Fig2Peaks:
+    "https://assets.postplan.link/01MAKGB8GAWGR0C1B7F0NZ7K7H.svg",
+  v5Fig3TowerVsProjector:
+    "https://assets.postplan.link/01MAKGB8WKV413DJARB9WMWAEM.svg",
+  v5Fig5Standardize:
+    "https://assets.postplan.link/01MAKGB9AJX6X4JK8M9K4XZZYX.svg",
+  v5Fig6Scatter:
+    "https://assets.postplan.link/01MAKGB9QP627SA7ZVJT5C17N0.svg",
+  v5Fig7LabelBudget:
+    "https://assets.postplan.link/01MAKGBA42HZZP1VJ3BD0W5ZDS.svg",
+  v5Fig8Updates:
+    "https://assets.postplan.link/01MAKGBAFM43BSTX4BGRY92S6T.svg",
 } as const;
 
 export interface VTBTableCell {
@@ -89,6 +101,8 @@ export interface VTBFigure {
   alt: string;
   label: string;
   title: string;
+  /** Intrinsic size of an SVG that is fetched and inlined so its marks can be hovered. Its host must allow CORS. */
+  svg?: { width: number; height: number };
   caption?: string;
   notes?: string[];
   wide?: boolean;
@@ -1383,16 +1397,178 @@ const v42: VTBVersion = {
   ],
 };
 
+const v42Figure = (i: number, block: number) => (v42.results[i].blocks![block] as { figure: VTBFigure }).figure;
+const v42Matrix = (v42.results[0].blocks![4] as { matrix: VTBMatrix }).matrix;
+
+const v5: VTBVersion = {
+  ...v42,
+  id: "v5",
+  selectorLabel: "v5",
+  lede: "We probed twenty-seven frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a newer checkpoint can leave the vision tower worse than the one it replaces.",
+  findingCards: [
+    v42.findingCards[0],
+    v42.findingCards[1],
+    { n: "Finding 3", title: "Newer checkpoints can regress the vision tower", href: "#result-3" },
+  ],
+  tableFootnote: [
+    "Recognition standardizes channels before PCA. GLM 5.3 Flash, SigLIP2 and DINOv3 sit within 0.004 at full labels; treat them as tied.",
+    ...v42.tableFootnote.slice(1, 3),
+    "MiMo V2.6, Mistral Large 4, Mistral 5 Nano, Qwen3.8 Flash-Next and Qwen4 35B-A3B have no occlusion entry because outlier channels dominate the final tower layer.",
+    ...v42.tableFootnote.slice(4),
+  ],
+  rows: v42.rows.flatMap((r) => {
+    if (r.tower === "Muse Glimmer") {
+      return [row("Muse Glimmer 1.5", ["0.519", "0.914", "0.656", "26.13", "0.228", "46%"])];
+    }
+    if (r.tower === "GLM 5.3 Flash") {
+      return [row("GLM 5.3 Flash", ["0.683", "0.919", "0.643", "24.35", "0.382", "45%"], [0, 1])];
+    }
+    if (r.tower === "Mistral Large 4") {
+      return [r, row("Mistral 5 Nano", ["0.280", "0.869", "0.649", "24.97", "0.173", "—"])];
+    }
+    return [r];
+  }),
+  results: [
+    {
+      ...v42.results[0],
+      body: "Almost every tower reads depth and normals best from a middle layer. The four standalone encoders lose little by their final layer. Towers taken from VLMs often lose a lot. Twelve of 22 give up more than 0.10 d1 by the end, and Mistral 5 Nano, Mistral Large 4 and Qwen3.8 Flash-Next give up most of their depth signal.",
+      blocks: [
+        {
+          figure: {
+            ...v42Figure(0, 0),
+            src: POSTPLAN_ASSETS.v5Fig2Peaks,
+            svg: { width: 720, height: 540 },
+            alt: "DIODE depth d1 across relative depth for 26 towers, with stars marking each tower's depth peak",
+          },
+        },
+        { text: "Projectors give most of that loss back. For 18 of 22 VLM towers the projector reads depth better than the final tower layer. Only for GLM 5.3 Flash and Gemma 4 31B does it beat the tower's best layer, and it never does on normals." },
+        {
+          figure: {
+            ...v42Figure(0, 2),
+            src: POSTPLAN_ASSETS.v5Fig3TowerVsProjector,
+            svg: { width: 1032, height: 666 },
+            alt: "Final tower layer, best tower layer and projector output on DIODE depth and normal error for 26 towers",
+          },
+        },
+        v42.results[0].blocks![3],
+        {
+          matrix: {
+            ...v42Matrix,
+            rows: v42Matrix.rows.flatMap((r) => {
+              if (r.name === "Muse Glimmer") {
+                return [matrixRow("Muse Glimmer 1.5", "p+.106 p+.104 p+3.39° p+5.69° p+.008 p+.071 p+.008 p+.035")];
+              }
+              if (r.name === "Mistral Large 4") {
+                return [r, matrixRow("Mistral 5 Nano", "p+.495 p+.198 p+19.97° p+6.54° p+.040 p+.185 p+.021 p+.160")];
+              }
+              return [r];
+            }),
+          },
+        },
+        { text: "Recognition has the same problem, with a cheaper fix. Read as released, the final layer of nine VLM towers scores well below what it scores once each channel is standardized, and six of them sit near chance. The information is there, but channel scale hides it from the probe. Standalone encoders score the same either way." },
+        {
+          figure: {
+            ...v42Figure(0, 6),
+            src: POSTPLAN_ASSETS.v5Fig5Standardize,
+            svg: { width: 720, height: 676 },
+            alt: "Recognition top-1 at 1% labels for 27 towers, as released and after standardizing channels",
+          },
+        },
+      ],
+    },
+    {
+      ...v42.results[1],
+      body: "Recognition and correspondence are separate skills. A tower's rank on one recognition readout predicts its rank on another, and the same holds among correspondence sets, but rank on one side only loosely predicts rank on the other. GLM 5.3 Flash leads few-label recognition and sits mid-pack on NAVI. DINOv2 is second on NAVI and in the bottom half on few-label recognition. DINOv3 comes closest to having both, first on NAVI and fourth at 1% labels.",
+      blocks: [
+        {
+          figure: {
+            ...v42Figure(1, 0),
+            src: POSTPLAN_ASSETS.v5Fig6Scatter,
+            svg: { width: 720, height: 540 },
+            alt: "Scatter of 26 towers: recognition top-1 at 1% labels against NAVI recall at 2 cm",
+            caption: "Dark points mark the four standalone encoders.",
+          },
+        },
+        { text: "With full labels most towers finish within 0.05 of the leader. At 1% labels they spread from 0.08 to 0.68, which is why the scatter uses that readout." },
+        {
+          figure: {
+            ...v42Figure(1, 2),
+            src: POSTPLAN_ASSETS.v5Fig7LabelBudget,
+            svg: { width: 720, height: 560 },
+            alt: "Recognition top-1 against labelled fraction for 27 towers, channels standardized before PCA",
+          },
+        },
+      ],
+    },
+    {
+      id: "result-3",
+      kicker: "Finding 3",
+      title: "Newer checkpoints can regress the vision tower",
+      body: "A new generation or an update in place can leave a vision tower with weaker frozen features. When a VLM leaves the tower unfrozen through post-training or RL for reasoning and agentic work, gradients from the language model reshape the upper layers for end-to-end task reward rather than transferable representations. That co-adaptation can erode few-label recognition and late-layer geometry even when the full VLM improves. Probe the checkpoint you plan to ship, even when the name has barely changed.",
+      figure: {
+        src: POSTPLAN_ASSETS.v5Fig8Updates,
+        svg: { width: 1032, height: 508 },
+        alt: "Change on five probes across eight checkpoint and generation updates",
+        label: "Figure 8",
+        title: "Updates are not always clean wins",
+        notes: [
+          "Best depth and best normals use the best tower layer; the other panels use the final one.",
+          "Pale dots are the other v5 towers.",
+        ],
+        wide: true,
+      },
+      separated: true,
+    },
+  ],
+  choose: {
+    ...v42.choose!,
+    rows: v42.choose!.rows.map((r) => {
+      if (r.priority === "Recognition with few labels") return { ...r, pick: "GLM 5.3 Flash, SigLIP2" };
+      if (r.priority === "Recognition with abundant labels") return { ...r, pick: "GLM 5.3 Flash, SigLIP2, DINOv3, Muse Glimmer 1.5" };
+      if (r.priority === "Robustness to occlusion") return { ...r, pick: "DINOv2, SigLIP2" };
+      return r;
+    }),
+  },
+  limitsHeading: "What v5 does not establish",
+  limits: [
+    ...v42.limits.slice(0, 2),
+    "Outlier channels dominate the final tower layer of MiMo V2.6 Pro, MiMo V2.6 Flash, Mistral Large 4, Mistral 5 Nano, Qwen3.8 Flash-Next, and Qwen4 35B-A3B.",
+    ...v42.limits.slice(3),
+  ],
+  explorerTowers: [
+    v41Tower("dinov3", { navi: "0.541 · rank 1 of 26", sem: "0.915 · rank 3 of 27", few: "0.530 · rank 4 of 27" }),
+    v41Tower("dinov2", { navi: "0.539 · rank 2 of 26", sem: "0.908 · rank 5 of 27", few: "0.377 · rank 16 of 27" }),
+    v41Tower("nemotron_3_5_super", { navi: "0.502 · rank 3 of 26", sem: "0.902 · rank 7 of 27", few: "0.480 · rank 8 of 27" }),
+    v21Tower("glm_5_3_flash", {
+      buttonLabel: "GLM 5.3 Flash — recognition leader",
+      note: "The eagle is hard to pick out. It still leads recognition at both label budgets and sits mid-pack on NAVI.",
+      navi: "0.382 · rank 13 of 26",
+      sem: "0.919 · rank 1 of 27",
+      few: "0.683 · rank 1 of 27",
+    }),
+  ],
+  changelog: [
+    { date: "Dec 2026", html: "Vision Tower Bench v5 adds Mistral 5 Nano and uses the Muse Glimmer 1.5 checkpoint." },
+    { date: "Dec 2026", html: `Vision Tower for Mistral 5 Nano published on ${hfLink("https://huggingface.co/immanuelpeter/PixtralViT-Nano-5")}.` },
+    { date: "Dec 2026", html: `Vision Tower for Muse Glimmer updated to the 1.5 checkpoint on ${hfLink("https://huggingface.co/immanuelpeter/Muse-Glimmer-Vision")}.` },
+    ...v42.changelog,
+  ],
+};
+
 // To publish a new version, append a new VTBVersion here with its own
 // figure URLs. The selector, ?v= routing, and explorer all key off this list.
-export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41, v42];
+export const VTB_VERSIONS: VTBVersion[] = [v1, v2, v21, v3, v4, v41, v42, v5];
 
-export const VTB_DEFAULT_VERSION = "v4.2";
+export const VTB_DEFAULT_VERSION = "v5";
 
 export const VTB_ROW_BADGES: Record<string, Record<string, VTBTableBadge>> = {
   "v4.2": {
     "DeepSeek V4.1 Flash 1214": "updated",
     "Qwen4 35B-A3B": "new",
+  },
+  v5: {
+    "Muse Glimmer 1.5": "updated",
+    "Mistral 5 Nano": "new",
   },
 };
 

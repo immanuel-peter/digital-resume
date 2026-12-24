@@ -1,5 +1,6 @@
 import type { VTBFigure } from "../versions";
 import type { LightboxImage } from "./Lightbox";
+import SvgFigure from "./SvgFigure";
 
 export default function FigureBlock({
   figure,
@@ -29,7 +30,23 @@ export default function FigureBlock({
         figure.wide ? "" : "min-[900px]:grid-cols-[minmax(0,1fr)_300px] min-[900px]:gap-11"
       } ${className}`}
     >
-      {onZoom ? (
+      {figure.svg ? (
+        <div className="relative w-full border border-vtb-linesoft bg-white">
+          <SvgFigure key={figure.src} src={figure.src} alt={figure.alt} size={figure.svg} wide={figure.wide} className="svgfig" />
+          {onZoom && (
+            <button
+              type="button"
+              onClick={() => onZoom({ src: figure.src, alt: figure.alt, svg: figure.svg })}
+              aria-label={`Enlarge: ${figure.alt}`}
+              className="vfig-expand"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8.5 1.5h4v4M12.5 1.5l-4.2 4.2M5.5 12.5h-4v-4M1.5 12.5l4.2-4.2" />
+              </svg>
+            </button>
+          )}
+        </div>
+      ) : onZoom ? (
         <button
           type="button"
           onClick={() => onZoom({ src: figure.src, alt: figure.alt })}

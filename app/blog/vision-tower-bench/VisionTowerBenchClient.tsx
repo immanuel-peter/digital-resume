@@ -5,6 +5,7 @@ import CapabilityTable from "./components/CapabilityTable";
 import Changelog from "./components/Changelog";
 import Explorer from "./components/Explorer";
 import FigureBlock from "./components/FigureBlock";
+import FigureTip from "./components/FigureTip";
 import FindingCards from "./components/FindingCards";
 import Hero from "./components/Hero";
 import Limits from "./components/Limits";
@@ -76,6 +77,7 @@ export default function VisionTowerBenchClient({
         />
         <Changelog version={version} />
       </div>
+      <FigureTip />
       {lightbox && (
         <Lightbox image={lightbox} onClose={() => setLightbox(null)} />
       )}

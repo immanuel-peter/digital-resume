@@ -56,6 +56,38 @@
   @media (max-width: 1120px) { .vtb .toc { display: none; } }
   @media (prefers-reduced-motion: reduce) { .vtb .toc .dot, .vtb .toc .label { transition: none; } }
 
+  .svgfig { overflow-x: auto; padding: 18px; }
+  .vfig { display: block; width: 100%; height: auto; overflow: visible; }
+  .vfig text { cursor: default; }
+  .vfig .s { transition: opacity 0.12s ease; }
+  .vfig.hot .s:not(.on) { opacity: 0.16; }
+  .vfig.spot.hot .s:not(.on) { opacity: 0.4; }
+  .vfig .s.top { pointer-events: none; }
+  .vfig.spot .s.on .ln { stroke: var(--color-vtb-ink); stroke-width: 2.2; }
+  .vfig.spot .s.on .ld { stroke: var(--color-vtb-ink); }
+  .vfig.spot .s.on .pt > *, .vfig.spot .s.on text { fill: var(--color-vtb-ink); }
+  .vfig.spot .s.on .nm { font-weight: 600; }
+  .vfig-expand { position: absolute; top: 6px; right: 6px; display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border: 1px solid var(--color-vtb-linesoft); border-radius: 4px; background: #ffffff;
+    color: var(--color-vtb-faint); cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease; }
+  .vfig-expand:hover, .vfig-expand:focus-visible { color: var(--color-vtb-clay); border-color: var(--color-vtb-clayline); }
+  .vfig-expand:focus-visible { outline: 2px solid var(--color-vtb-clay); outline-offset: 2px; }
+  .vfig-stage { background: #ffffff; padding: 24px; width: min(100%, calc((88vh - 48px) * var(--ratio) + 48px)); max-height: 88vh; overflow: auto; }
+  .vfig-tip { position: fixed; z-index: 120; pointer-events: none; display: flex; flex-direction: column; max-width: min(420px, 90vw);
+    padding: 8px 11px; background: var(--color-vtb-ink); color: #ffffff; font: 400 11px/1.5 var(--font-vtbmono); }
+  .vfig-tip b { font: 600 12px/1.5 var(--font-display); }
+  @media (max-width: 700px), (pointer: coarse) {
+    .svgfig { padding-top: 52px; }
+    .vfig-expand { width: 40px; height: 40px; color: var(--color-vtb-mute); }
+  }
+  @media (max-width: 700px) {
+    .svgfig .vfig { min-width: 600px; }
+    .svgfig .vfig.wide { min-width: 900px; }
+    .vfig-stage { width: 100%; }
+    .vfig-stage .vfig { min-width: 760px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vfig .s, .vfig-expand { transition: none; } }
+
   .mn { font-family: var(--font-instrument), -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: #fafafa; color: #141414; font-size: 16.5px; line-height: 1.6; }
   .mn-label { font-size: 13.5px; font-weight: 500; line-height: 1.9; color: #8c8c88; }
