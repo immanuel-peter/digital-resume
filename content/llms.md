@@ -24,7 +24,7 @@ Need a quick crash course on me? Check out my [resume](https://ipeter.dev/resume
 ### [Vision Tower Bench](https://ipeter.dev/blog/vision-tower-bench) · 2026
 > A benchmark for evaluating vision head capabilities.
 
-A benchmark that isolates the vision Tower from the rest of a VLM. Probes twenty-six frozen Towers (DINOv2, DINOv3, SigLIP2, PE-Lang L, and twenty-two extracted from multimodal LLMs) across recognition, geometry, cross-view correspondence, and occlusion, with paired bootstrap intervals and published Tower extracts on Hugging Face.
+A benchmark that isolates the vision Tower from the rest of a VLM. Probes twenty-seven frozen Towers (DINOv2, DINOv3, SigLIP2, PE-Lang L, and twenty-three extracted from multimodal LLMs) across recognition, geometry, cross-view correspondence, and occlusion, with paired bootstrap intervals and published Tower extracts on Hugging Face.
 
 `Python` `PyTorch` `Hugging Face` `uv` · [Report](https://ipeter.dev/blog/vision-tower-bench) · [Code](https://github.com/immanuel-peter/vision-tower-bench) · [Towers](https://huggingface.co/collections/immanuelpeter/vision-heads)
 
