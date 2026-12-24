@@ -1388,6 +1388,7 @@ const v42: VTBVersion = {
   changelog: [
     { date: "Dec 2026", html: "Vision Tower Bench v4.2 adds Qwen4 35B-A3B and uses the DeepSeek V4.1 Flash 1214 checkpoint." },
     { date: "Dec 2026", html: `Vision Tower for Qwen4 35B-A3B published on ${hfLink("https://huggingface.co/immanuelpeter/Qwen4-35B-A3B-Vision")}.` },
+    { date: "Dec 2026", html: `Vision Tower for DeepSeek V4.1 Flash updated to the 1214 checkpoint on ${hfLink("https://huggingface.co/immanuelpeter/DeepSeek-ViT")}.` },
     { date: "Dec 2026", html: "Vision Tower Bench v4.1 adds three new towers and uses the DeepSeek V4.1 Flash 1017 checkpoint." },
     ...v41.changelog.slice(1).map((c) =>
       c.html.startsWith("Vision Towers for Inkling 2 Small ")
@@ -1441,7 +1442,7 @@ const v5: VTBVersion = {
             alt: "DIODE depth d1 across relative depth for 26 towers, with stars marking each tower's depth peak",
           },
         },
-        { text: "Projectors give most of that loss back. For 18 of 22 VLM towers the projector reads depth better than the final tower layer. Only for GLM 5.3 Flash and Gemma 4 31B does it beat the tower's best layer, and it never does on normals." },
+        { text: "Projectors give most of that loss back. In Figure 3, the projector reads depth better than the final tower layer for 18 of 22 VLM towers. Only for GLM 5.3 Flash and Gemma 4 31B does it beat the tower's best layer, and it never does on normals." },
         {
           figure: {
             ...v42Figure(0, 2),
