@@ -181,7 +181,7 @@ const v1: VTBVersion = {
   selectorLabel: "v1",
   kicker: "Vision Tower Bench",
   title: "Choosing a vision tower for a text-only LLM",
-  lede: "We probed six frozen vision towers across stages. No tower wins everywhere, and spatial tasks peak before the last layer. Projectors preserve spatial info, with the size of the gain varying by dataset.",
+  lede: "I probed six frozen vision towers across stages. No tower wins everywhere, and spatial tasks peak before the last layer. Projectors preserve spatial info, with the size of the gain varying by dataset.",
   findingCards: [
     { n: "Finding 1", title: "No Tower wins every capability", href: "#result-1" },
     {
@@ -200,7 +200,7 @@ const v1: VTBVersion = {
     { label: "Repo", href: "https://github.com/immanuel-peter/vision-tower-bench" },
     { label: "Towers", href: "https://huggingface.co/collections/immanuelpeter/vision-heads", emoji: "🤗" },
   ],
-  why: "Adding vision to a base LLM means choosing a tower, layer, and projector. These are choices full-model benchmarks like MMMU never isolate. We probe frozen features across stages, before any multimodal training, and publish Capability Profiles.",
+  why: "Adding vision to a base LLM means choosing a tower, layer, and projector. These are choices full-model benchmarks like MMMU never isolate. I probe frozen features across stages, before any multimodal training, and publish Capability Profiles.",
   axes: [
     {
       title: "Recognition",
@@ -233,7 +233,7 @@ const v1: VTBVersion = {
     { tower: "Kimi K3", cells: ["0.219", "0.837", "0.655", "27.03", "0.333", "20%"] },
   ],
   method: [
-    "Towers stay frozen. We tap eight Relative Depth points, plus merged and projected when present. Features cache once; only the readout trains. Recognition is a 1.6M attention pool on ImageNet-100, geometry is Probe3D decoders on DIODE, and correspondence is training-free matching.",
+    "Towers stay frozen. I tap eight Relative Depth points, plus merged and projected when present. Features cache once; only the readout trains. Recognition is a 1.6M attention pool on ImageNet-100, geometry is Probe3D decoders on DIODE, and correspondence is training-free matching.",
     "Heads are capacity matched with frozen PCA so wider stages don't get bigger heads; the unmatched arm runs as a check. Learning rate is picked per cell on validation, three seeds, with paired bootstrap intervals on headlines.",
   ],
   fig1: {
@@ -346,14 +346,14 @@ const v2: VTBVersion = {
   selectorLabel: "v2",
   kicker: "Vision Tower Bench",
   title: "Choosing a vision tower for a text-only LLM",
-  lede: "We probed eleven frozen vision towers across layers. No tower wins everywhere, spatial information often peaks before the final layer, and projectors can help or hurt.",
+  lede: "I probed eleven frozen vision towers across layers. No tower wins everywhere, spatial information often peaks before the final layer, and projectors can help or hurt.",
   findingCards: [
     { n: "Finding 1", title: "No tower wins every capability", href: "#result-1" },
     { n: "Finding 2", title: "Geometry peaks before the final layer", href: "#result-2" },
     { n: "Finding 3", title: "Projectors can help or hurt", href: "#result-3" },
   ],
   links: v1.links,
-  why: "Adding vision to a base LLM means choosing a tower, layer, and projector. Full-model benchmarks do not isolate those choices, so we probe frozen features before multimodal training.",
+  why: "Adding vision to a base LLM means choosing a tower, layer, and projector. Full-model benchmarks do not isolate those choices, so I probe frozen features before multimodal training.",
   axes: [
     v1.axes[0],
     v1.axes[1],
@@ -383,7 +383,7 @@ const v2: VTBVersion = {
     row("MiniMax M3", ["0.048", "0.342", "0.542", "31.48", "0.235", "18%"]),
   ],
   method: [
-    "Towers stay frozen. We tap eight depths plus merged and projected stages. Features cache once; only the readouts train. Recognition uses ImageNet-100, geometry uses DIODE and KITTI, and correspondence uses NAVI, ScanNet and SPair.",
+    "Towers stay frozen. I tap eight depths plus merged and projected stages. Features cache once; only the readouts train. Recognition uses ImageNet-100, geometry uses DIODE and KITTI, and correspondence uses NAVI, ScanNet and SPair.",
     "Heads are reduced to 512 dimensions with train-split PCA. Each cell selects a learning rate on validation and runs three seeds.",
   ],
   fig1: v1.fig1,
@@ -626,7 +626,7 @@ const v3: VTBVersion = {
   ...v21,
   id: "v3",
   selectorLabel: "v3",
-  lede: "We probed sixteen frozen vision towers across layers. Most towers lose geometry by their final layer, projectors mostly recover that loss rather than add to it, and few-label recognition separates towers that full labels cannot.",
+  lede: "I probed sixteen frozen vision towers across layers. Most towers lose geometry by their final layer, projectors mostly recover that loss rather than add to it, and few-label recognition separates towers that full labels cannot.",
   findingCards: [
     { n: "Finding 1", title: "Geometry fades by the final layer", href: "#result-1" },
     { n: "Finding 2", title: "Projectors repair the final layer, not the best one", href: "#result-2" },
@@ -812,7 +812,7 @@ const v4: VTBVersion = {
   ...v3,
   id: "v4",
   selectorLabel: "v4",
-  lede: "We probed twenty-two frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a tower's family predicts its profile better than its variant does.",
+  lede: "I probed twenty-two frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a tower's family predicts its profile better than its variant does.",
   findingCards: [
     { n: "Finding 1", title: "The final layer is the wrong place to read a VLM tower", href: "#result-1" },
     { n: "Finding 2", title: "No tower leads both recognition and spatial tasks", href: "#result-2" },
@@ -1016,7 +1016,7 @@ const v41: VTBVersion = {
   ...v4,
   id: "v4.1",
   selectorLabel: "v4.1",
-  lede: "We probed twenty-five frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a tower's family tells you much of its profile.",
+  lede: "I probed twenty-five frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a tower's family tells you much of its profile.",
   findingCards: [
     v4.findingCards[0],
     v4.findingCards[1],
@@ -1338,7 +1338,7 @@ const v5: VTBVersion = {
   ...v42,
   id: "v5",
   selectorLabel: "v5",
-  lede: "We probed twenty-seven frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a newer checkpoint can leave the vision tower worse than the one it replaces.",
+  lede: "I probed twenty-seven frozen vision towers across layers. The final layer is rarely the best place to read a tower taken from a VLM, no tower leads both recognition and spatial tasks, and a newer checkpoint can leave the vision tower worse than the one it replaces.",
   findingCards: [
     v42.findingCards[0],
     v42.findingCards[1],
