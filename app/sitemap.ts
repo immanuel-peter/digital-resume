@@ -6,5 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/blog/vision-tower-bench",
     "/blog/late-not-last",
+    "/blog/past-the-projector",
   ].map((path) => ({ url: `https://www.ipeter.dev${path}` }));
 }

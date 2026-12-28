@@ -9,6 +9,12 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const posts = [
   {
+    slug: 'past-the-projector',
+    title: 'Past the Projector',
+    description: 'It learns the word, but forgets where it is',
+    date: '2026-12',
+  },
+  {
     slug: 'late-not-last',
     title: 'Late ≠ last',
     description: 'Do spatial questions want a middle layer?',
@@ -32,7 +38,7 @@ const years = [...new Set(sortedPosts.map((post) => post.date.slice(0, 4)))];
 
 export default function BlogPage() {
   return (
-    <div className={`mn ${instrumentSans.variable} min-h-screen`}>
+    <div data-hide-nav className={`mn ${instrumentSans.variable} min-h-screen`}>
       <div className="mx-auto max-w-[1000px] px-[clamp(20px,5vw,48px)]">
         <SiteHeader current="Blog" />
         <div className="pt-[104px]">

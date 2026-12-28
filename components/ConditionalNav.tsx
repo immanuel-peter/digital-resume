@@ -1,18 +1,10 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { FaArrowLeft } from "react-icons/fa";
 
+/** Shown on every page, unless the page sets `data-hide-nav` on its root element. */
 export default function ConditionalNav() {
-  const pathname = usePathname();
-
-  if (pathname === "/" || pathname === "/blog") {
-    return null;
-  }
-
   return (
-    <div className="fixed top-4 left-4 z-50">
+    <div className="fixed top-4 left-4 z-50 [body:has([data-hide-nav])_&]:hidden">
       <Link
         href="/"
         aria-label="Home"

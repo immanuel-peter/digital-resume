@@ -24,7 +24,7 @@ I'm Immanuel's AI, here to answer questions about his engineering background, te
 - Location: Chicago, IL
 - Education: University of Chicago — BS in Computer Science and BA in Physics
 - Anticipated Graduation: June 2028
-- Current: Late ≠ last (https://ipeter.dev/blog/late-not-last)
+- Current: Past the Projector (https://ipeter.dev/blog/past-the-projector)
 - Current headline: Member of Technical Staff Intern @ Tensormesh · CS & Physics @ UChicago '28
 - Hugging Face: {{huggingface}}
 - GitHub: Top 2% of devs (https://git-wrapped.com/profiles/immanuel-peter)
@@ -36,19 +36,25 @@ I'm Immanuel's AI, here to answer questions about his engineering background, te
 
 ## Projects
 
-**1. Vision Tower Bench (2026)**
+**1. Past the Projector (2026)**
+- It learns the word, but forgets where it is.
+- A follow-up to Vision Tower Bench. Follows image tokens through eight decoder depths in 8 VLMs and compares each depth with the same model's projector. All 48 spatial comparisons finish below the projector, while naming objects from one labeled photo per class improves in 6 of the 8 models. Also tests occlusion, two images in one context, name scoring, and token pruning, with paired bootstrap intervals.
+- Tech: Python, PyTorch, Hugging Face, uv
+- [Report](https://ipeter.dev/blog/past-the-projector), [Code](https://github.com/immanuel-peter/vision-decoder-probe)
+
+**2. Vision Tower Bench (2026)**
 - A benchmark for evaluating vision head capabilities.
 - Isolates the vision Tower from the rest of a VLM. Probes twenty-seven frozen Towers (DINOv2, DINOv3, SigLIP2, PE-Lang L, and twenty-three extracted from multimodal LLMs) across recognition, geometry, cross-view correspondence, and occlusion, with paired bootstrap intervals and published Tower extracts on Hugging Face.
 - Tech: Python, PyTorch, Hugging Face, uv
 - [Report](https://ipeter.dev/blog/vision-tower-bench), [Code](https://github.com/immanuel-peter/vision-tower-bench), [Towers](https://huggingface.co/collections/immanuelpeter/vision-heads)
 
-**2. Late ≠ last (2026)**
+**3. Late ≠ last (2026)**
 - Do spatial questions want a middle layer?
 - A follow-up to Vision Tower Bench. Trains 24 small VLMs (frozen encoder and Qwen3-4B, trained projector) that differ only in which encoder layer they read. General VQA peaked late but not always at the final layer, and the spatial results did not hold up to a black-image check, seed noise, or correlation analysis.
 - Tech: Python, PyTorch, Hugging Face, uv
 - [Report](https://ipeter.dev/blog/late-not-last)
 
-**3. AutoMoE (2025)**
+**4. AutoMoE (2025)**
 - A MoE self-driving model in PyTorch.
 - Modular, multi-task self-driving system based on a Mixture-of-Experts (MoE) architecture, trained on a CARLA autopilot dataset with recorded speed, throttle, brake, and steering.
 - Uses specialized expert networks for perception and planning subtasks, with a gating network to route inputs.
@@ -56,26 +62,26 @@ I'm Immanuel's AI, here to answer questions about his engineering background, te
 - Tech: Python, PyTorch, CUDA, CARLA, Hugging Face
 - [Code](https://github.com/immanuel-peter/self-driving-model), [Data](https://huggingface.co/datasets/immanuelpeter/carla-autopilot-multimodal-dataset)
 
-**4. Hostess (2026)**
+**5. Hostess (2026)**
 - Docker Compose for Production.
 - Hostess turns a single declarative stack file into a production deployment on Kubernetes. I built the end-to-end platform: a Go CLI and API that compile hostess.yml into multi-service workloads, a controller that reconciles database connection secrets after operators provision passwords, multi-cloud image builds (BuildKit / Cloud Build / ACR Tasks), GitHub App deploy-on-push with isolated PR preview environments, TLS-terminated external database access, Infisical-backed secrets, RBAC, and a Next.js Studio with service-specific metrics, traces, OpenAPI playground, and database admin.
 - Tech: Go, Gin, Cobra, controller-runtime, Kubernetes, CloudNativePG, HoWL Redis Operator, BuildKit, Pulumi, GCP/Azure, Infisical, Prometheus/OTel/Tempo, Next.js
 - [hostess.sh](https://hostess.sh)
 
-**5. Redis Operator (2026)**
+**6. Redis Operator (2026)**
 - CloudNativePG for Redis.
 - A Kubernetes operator for Redis, inspired by CloudNativePG. Supports standalone, sentinel, and cluster modes with direct pod and PVC management.
 - Implements a fencing-first failover strategy to prevent split-brain scenarios and ensure data consistency during node failures.
 - Tech: Go, Kubernetes, Redis
 - [Code](https://github.com/howl-cloud/redis-operator)
 
-**6. Postplan (2026)**
+**7. Postplan (2026)**
 - Easy toolchain to upload static files.
 - A publishing service for HTML documents and static assets, built for agents. Each document gets its own subdomain and an append-only version history via a token-authenticated API, and uploaded assets get stable public URLs, with S3-compatible storage and Cloudflared tunneling.
 - Tech: TypeScript, Fastify, Drizzle, PostgreSQL, S3, Garage, Cloudflared
 - [Code](https://github.com/immanuel-peter/postplan)
 
-**7. Grok Review (2026)**
+**8. Grok Review (2026)**
 - Review your PRs with Grok.
 - Turns any public GitHub PR URL into a streaming AI code review powered by Grok 4.5. Paste a PR link and get instant, line-by-line feedback on logic, style, and potential bugs—streamed in real time.
 - Tech: Next.js, TypeScript, PostgreSQL, GitHub API
