@@ -31,6 +31,7 @@ type Data = {
 export const DATA = raw as unknown as Data;
 export const MODELS = DATA.models;
 export const MODEL_IDS = Object.keys(MODELS) as ModelId[];
+export const DEFAULT_MODEL: ModelId = "muse_glimmer";
 export const KEEP = [100, 75, 50, 25, 10];
 
 export const INK = "#10303c";
