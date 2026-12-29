@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { MODELS, type ModelId } from "../data";
+import { DEFAULT_MODEL, MODELS, type ModelId } from "../data";
 
 export type TipRow = { value: string; name: string; strong?: boolean };
 type Tip = { x: number; y: number; head: string; rows: TipRow[] };
@@ -43,7 +43,7 @@ function TipBox({ tip }: { tip: Tip }) {
 }
 
 export function PostProvider({ children }: { children: ReactNode }) {
-  const [model, pick] = useState<ModelId>("qwen3_8");
+  const [model, pick] = useState<ModelId>(DEFAULT_MODEL);
   const [tip, setTip] = useState<Tip | null>(null);
   const selection = useMemo(() => ({ model, pick }), [model]);
   const actions = useMemo<TipActions>(() => ({ showTip: (x, y, head, rows) => setTip({ x, y, head, rows }), hideTip: () => setTip(null) }), []);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { sceneBlur, wordBlur } from "../blur";
 import { DATA, MODELS, signed, type DepthCurve } from "../data";
 import { useModel } from "./ModelContext";
 
@@ -9,7 +10,6 @@ const STEPS = Array.from({ length: LAST + 1 }, (_, i) => i);
 const plateX = (step: number) => 262 + step * 56;
 const plateHalfHeight = (step: number) => (step ? 62 + step * 10 : 36);
 const percentOfStage = (x: number) => (x / 740) * 100;
-const blur = (px: number, max: number) => ({ filter: `blur(${Math.max(0, Math.min(max, px)).toFixed(2)}px)` });
 
 function Gauge({ name, note, curve, step, where }: { name: string; note: string; curve: DepthCurve; step: number; where?: boolean }) {
   return (
@@ -126,11 +126,11 @@ export default function DecoderStage() {
       </div>
       <div className="projection" aria-hidden="true">
         <svg viewBox="0 0 320 220">
-          <g className="scene" style={blur(1 - depth.d[step] * 0.42, 12)}>
+          <g className="scene" style={sceneBlur(depth.d[step])}>
             <use href="#photo" x="-12" y="-62" width="344" height="344" />
           </g>
         </svg>
-        <div className="word" style={blur(6 - naming.d[step] * 0.28, 13)}>
+        <div className="word" style={wordBlur(naming.d[step])}>
           a teapot
         </div>
       </div>

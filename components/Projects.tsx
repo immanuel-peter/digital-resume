@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { POSTPLAN_ASSETS } from "@/app/blog/vision-tower-bench/versions";
+import type { ReactNode } from "react";
+import { ENCODERS } from "@/app/blog/late-not-last/data";
+import PhotoSymbols from "@/app/blog/past-the-projector/components/PhotoSymbols";
+import { DATA, DEFAULT_MODEL, MODELS } from "@/app/blog/past-the-projector/data";
+import { getVTBVersion, POSTPLAN_ASSETS, VTB_DEFAULT_VERSION } from "@/app/blog/vision-tower-bench/versions";
+import LayerRace from "./playables/LayerRace";
+import PatchMatch from "./playables/PatchMatch";
+import ProjectorScrub from "./playables/ProjectorScrub";
 import Section from "./Section";
 import TechIcons, { type TechKey } from "./TechIcons";
 
@@ -10,7 +17,7 @@ type FeaturedProject = {
   title: string;
   year: string;
   description: string;
-  images: { src: string; alt: string; pixelated?: boolean }[];
+  visual: ReactNode;
   caption: string;
   links: ProjectLink[];
   tech: TechKey[];
@@ -25,24 +32,35 @@ type CompactProject = {
   tech: TechKey[];
 };
 
+const projectorModel = MODELS[DEFAULT_MODEL];
+
+const towers = getVTBVersion(VTB_DEFAULT_VERSION)
+  .explorerTowers.map(({ key, plateSrc, plateLabel }) => {
+    const [name, , grid] = plateLabel.split(" · ");
+    return { key, name, plateSrc, grid: parseInt(grid) };
+  })
+  .reverse();
+
+const peaksLast = (e: (typeof ENCODERS)[number]) => e.bestGqa === e.layers[e.layers.length - 1].layer;
+const raceEncoders = [...ENCODERS.filter(peaksLast), ...ENCODERS.filter((e) => !peaksLast(e))].map(({ name, layers }) => ({
+  name,
+  layers: layers.map(({ layer, depth, gqa }) => ({ layer, depth, gqa })),
+}));
+
 const featured: FeaturedProject[] = [
   {
     id: "past-the-projector",
     title: "Past the Projector",
     year: "2026",
     description: "It learns the word, but forgets where it is",
-    images: [
-      {
-        src: "https://assets.postplan.link/01MAXV4PPGSSNX8M70HW1QVZHV.png",
-        alt: "At the projector: a sharp drawing of a teapot above the blurred words “a teapot”",
-      },
-      {
-        src: "https://assets.postplan.link/01MAXV4PQPFXRSJVXB6FJDH753.png",
-        alt: "At the last decoder layer: the same teapot blurred above the now readable words “a teapot”",
-      },
-    ],
+    visual: (
+      <>
+        <PhotoSymbols />
+        <ProjectorScrub layers={projectorModel.l} layerCount={projectorModel.layers} naming={DATA.e1.name1[DEFAULT_MODEL]} depth={DATA.e1.diode[DEFAULT_MODEL]} />
+      </>
+    ),
     caption:
-      "Qwen3.8 27B at the projector and at its last layer. The name gets clearer while depth fades.",
+      `Drag through the layers of ${projectorModel.n}. The teapot is an illustration, but its blur follows the measured scores.`,
     links: [
       { label: "Report", href: "/blog/past-the-projector" },
       { label: "Code", href: "https://github.com/immanuel-peter/vision-decoder-probe" },
@@ -54,24 +72,9 @@ const featured: FeaturedProject[] = [
     title: "Vision Tower Bench",
     year: "2026",
     description: "A benchmark for evaluating vision head capabilities",
-    images: [
-      {
-        src: POSTPLAN_ASSETS.explorerSource,
-        alt: "Photo of a bald eagle used as the probe input",
-      },
-      {
-        src: POSTPLAN_ASSETS.plateDinov2,
-        alt: "PCA of DINOv2 patch tokens: the eagle separates as one region",
-        pixelated: true,
-      },
-      {
-        src: POSTPLAN_ASSETS.plateMuseGlimmer,
-        alt: "PCA of Muse Glimmer patch tokens: near-uniform speckle",
-        pixelated: true,
-      },
-    ],
+    visual: <PatchMatch photo={POSTPLAN_ASSETS.explorerSource} towers={towers} />,
     caption:
-      "One photo through two frozen towers. DINOv2 separates the bird as one region; Muse Glimmer shows no subject.",
+      "Pick a patch on the eagle to see which others the tower colors alike. Colors are its top three PCA components.",
     links: [
       { label: "Report", href: "/blog/vision-tower-bench" },
       { label: "Code", href: "https://github.com/immanuel-peter/vision-tower-bench" },
@@ -84,41 +87,25 @@ const featured: FeaturedProject[] = [
     title: "Late ≠ last",
     year: "2026",
     description: "Do spatial questions want a middle layer?",
-    images: [
-      {
-        src: "https://assets.postplan.link/01MA46NZHH3ESF7Q2SKQMFW1FF.png",
-        alt: "Best GQA layer for six frozen encoders",
-      },
-    ],
-    caption: "Where general questions peaked in six frozen encoders.",
+    visual: <LayerRace encoders={raceEncoders} />,
+    caption: "Drag to see which layer answers general questions best. Three of the six encoders peak before the last layer.",
     links: [{ label: "Report", href: "/blog/late-not-last" }],
     tech: ["python", "pytorch", "huggingface", "uv"],
-  },
-  {
-    id: "automoe",
-    title: "AutoMoE",
-    year: "2025",
-    description: "A MoE self-driving model in PyTorch",
-    images: [
-      {
-        src: "https://assets.postplan.link/01M4EVN85S3Z77H29RZ5E2M4Q8.png",
-        alt: "CARLA autopilot front-camera view with ego speed, throttle, brake, and steering telemetry",
-      },
-    ],
-    caption:
-      "A frame from the CARLA autopilot dataset AutoMoE trains on, with the recorded speed, throttle, brake, and steering.",
-    links: [
-      { label: "Code", href: "https://github.com/immanuel-peter/self-driving-model" },
-      {
-        label: "Data",
-        href: "https://huggingface.co/datasets/immanuelpeter/carla-autopilot-multimodal-dataset",
-      },
-    ],
-    tech: ["python", "pytorch", "cuda", "huggingface"],
   },
 ];
 
 const compact: CompactProject[] = [
+  {
+    title: "AutoMoE",
+    year: "2025",
+    description: "A MoE self-driving model in PyTorch",
+    image: { src: "https://assets.postplan.link/01M4EVN85S3Z77H29RZ5E2M4Q8.png", alt: "CARLA autopilot front-camera view with ego speed, throttle, brake, and steering telemetry", position: "left-top" },
+    links: [
+      { label: "Code", href: "https://github.com/immanuel-peter/self-driving-model" },
+      { label: "Data", href: "https://huggingface.co/datasets/immanuelpeter/carla-autopilot-multimodal-dataset" },
+    ],
+    tech: ["python", "pytorch", "cuda", "huggingface"],
+  },
   {
     title: "Hostess",
     year: "2026",
@@ -192,16 +179,7 @@ const Projects = () => (
   <Section id="work" label="Work">
     {featured.map((project) => (
       <article key={project.id} id={project.id} className="mb-[76px]">
-        <div className="flex gap-2">
-          {project.images.map((image) => (
-            <img
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              className={`mn-shot h-auto w-full min-w-0 flex-1 ${project.images.length > 1 ? "rounded-[10px]" : "rounded-xl"} ${image.pixelated ? "[image-rendering:pixelated]" : ""}`}
-            />
-          ))}
-        </div>
+        {project.visual}
         <p className="mt-2.5 text-[13px] leading-normal text-[#8c8c88]">{project.caption}</p>
         <div className="mt-[22px] flex items-baseline justify-between gap-3">
           <h3 className="text-2xl leading-[1.2] font-semibold tracking-[-0.02em]">{project.title}</h3>
