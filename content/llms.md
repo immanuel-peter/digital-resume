@@ -11,7 +11,7 @@ Member of Technical Staff Intern @ Tensormesh · CS & Physics @ UChicago '28
 - **Work:** MTS Intern at Tensormesh
 - **Study:** CS & Physics at UChicago
 - **Interests:** Vision, Multimodal, World Models, Physical AI
-- **Current:** [Late ≠ last](https://ipeter.dev/blog/late-not-last)
+- **Current:** [Past the Projector](https://ipeter.dev/blog/past-the-projector)
 - **Hugging Face:** {{huggingface}}
 - **GitHub:** Top 2% of devs · [GitHub stats](https://git-wrapped.com/profiles/immanuel-peter)
 
@@ -20,6 +20,15 @@ Need a quick crash course on me? Check out my [resume](https://ipeter.dev/resume
 ---
 
 ## Work
+
+### [Past the Projector](https://ipeter.dev/blog/past-the-projector) · 2026
+> It learns the word, but forgets where it is.
+
+A follow-up to Vision Tower Bench. Follows image tokens through eight decoder depths in 8 VLMs and compares each depth with the same model's projector. All 48 spatial comparisons finish below the projector, while naming objects from one labeled photo per class improves in 6 of the 8 models. Also tests occlusion, two images in one context, name scoring, and token pruning, with paired bootstrap intervals.
+
+`Python` `PyTorch` `Hugging Face` `uv` · [Report](https://ipeter.dev/blog/past-the-projector) · [Code](https://github.com/immanuel-peter/vision-decoder-probe)
+
+---
 
 ### [Vision Tower Bench](https://ipeter.dev/blog/vision-tower-bench) · 2026
 > A benchmark for evaluating vision head capabilities.

@@ -26,7 +26,7 @@ export default async function App() {
       <Suspense fallback={null}>
         <ImmanuelAI />
       </Suspense>
-      <div className={`mn ${instrumentSans.variable} min-h-screen`}>
+      <div data-hide-nav className={`mn ${instrumentSans.variable} min-h-screen`}>
         <HomeChrome />
         <div className="mx-auto max-w-[1000px] px-[clamp(20px,5vw,48px)]">
           <SiteHeader />

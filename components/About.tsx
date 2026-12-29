@@ -21,8 +21,8 @@ const About = ({ downloads }: { downloads: HuggingFaceDownloads | null }) => (
       <Fact label="Study">CS &amp; Physics at UChicago</Fact>
       <Fact label="Interests">Vision, Multimodal, World Models, Physical AI</Fact>
       <Fact label="Current">
-        <Link href="/blog/late-not-last" className="mn-link">
-          Late ≠ last
+        <Link href="/blog/past-the-projector" className="mn-link">
+          Past the Projector
         </Link>
       </Fact>
       {downloads && (

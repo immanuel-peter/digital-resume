@@ -27,6 +27,29 @@ type CompactProject = {
 
 const featured: FeaturedProject[] = [
   {
+    id: "past-the-projector",
+    title: "Past the Projector",
+    year: "2026",
+    description: "It learns the word, but forgets where it is",
+    images: [
+      {
+        src: "https://assets.postplan.link/01MAXV4PPGSSNX8M70HW1QVZHV.png",
+        alt: "At the projector: a sharp drawing of a teapot above the blurred words “a teapot”",
+      },
+      {
+        src: "https://assets.postplan.link/01MAXV4PQPFXRSJVXB6FJDH753.png",
+        alt: "At the last decoder layer: the same teapot blurred above the now readable words “a teapot”",
+      },
+    ],
+    caption:
+      "Qwen3.8 27B at the projector and at its last layer. The name gets clearer while depth fades.",
+    links: [
+      { label: "Report", href: "/blog/past-the-projector" },
+      { label: "Code", href: "https://github.com/immanuel-peter/vision-decoder-probe" },
+    ],
+    tech: ["python", "pytorch", "huggingface", "uv"],
+  },
+  {
     id: "vtb",
     title: "Vision Tower Bench",
     year: "2026",
